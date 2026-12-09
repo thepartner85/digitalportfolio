@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jacob Buswell — Digital Media, Paid Performance &amp; Multimedia Portfolio</title>
+  <style>
+    :root {
+      --bg: #08090c;
+      --bg-elev: #111319;
+      --bg-card: #151821;
+      --bg-card-hover: #1b1f2b;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f4f4f0;
+      --text-muted: #9aa3b2;
+      --text-dim: #6f7787;
+      --accent: #e0a444;
+      --accent-soft: rgba(224, 164, 68, 0.14);
+      --accent-border: rgba(224, 164, 68, 0.36);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.12);
+      --placeholder-bg: rgba(224, 164, 68, 0.09);
+      --placeholder-text: #f3c87d;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
+    button { font-family: inherit; cursor: pointer; }
+
+    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(8, 9, 12, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.12em; font-size: 0.84rem; text-transform: uppercase; white-space: nowrap; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px rgba(224, 164, 68, 0.7); flex-shrink: 0; }
+    .nav-links { display: none; align-items: center; gap: 6px; }
+    .nav-link { padding: 8px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 500; color: var(--text-muted); transition: color var(--transition), background var(--transition); white-space: nowrap; }
+    .nav-link:hover, .nav-link.active { color: var(--text); background: rgba(255, 255, 255, 0.07); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 18px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; border: 1px solid transparent; transition: transform var(--transition), background var(--transition), border-color var(--transition), color var(--transition); white-space: nowrap; }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #0b0c10; }
+    .btn-primary:hover { background: #eab45b; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.04); border-color: var(--border-strong); color: var(--text); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.09); border-color: rgba(255, 255, 255, 0.28); }
+    .btn-sm { min-height: 36px; padding: 0 14px; font-size: 0.78rem; }
+    .menu-toggle { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text); }
+    .mobile-menu { display: none; border-top: 1px solid var(--border); background: #0d0f14; padding: 14px 20px 20px; }
+    .mobile-menu.open { display: block; }
+    .mobile-menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .mobile-menu a { padding: 11px 14px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); font-size: 0.88rem; font-weight: 500; color: var(--text); }
+
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+    .eyebrow-pill { padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); border: 1px solid var(--accent-border); }
+    .section { padding: 72px 0; border-top: 1px solid var(--border); }
+    .section-head { display: flex; flex-direction: column; gap: 16px; margin-bottom: 34px; }
+    .section-title { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.85rem, 4vw, 2.85rem); line-height: 1.12; letter-spacing: -0.02em; }
+    .section-sub { margin: 0; color: var(--text-muted); max-width: 68ch; font-size: 0.98rem; }
+    .sub-heading-row { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin: 34px 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .sub-heading { margin: 0; font-size: 1.05rem; font-weight: 600; letter-spacing: 0.01em; }
+    .sub-heading-meta { font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; }
+    .placeholder-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; background: var(--placeholder-bg); border: 1px dashed var(--accent-border); color: var(--placeholder-text); font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.4; word-break: break-word; }
+
+    .hero { padding: 48px 0 64px; background: radial-gradient(circle at 82% 14%, rgba(224, 164, 68, 0.12), transparent 44%), radial-gradient(circle at 12% 72%, rgba(56, 189, 248, 0.06), transparent 42%); }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
+    .hero-title { margin: 0 0 18px; font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.35rem, 6vw, 4.15rem); line-height: 1.04; letter-spacing: -0.025em; }
+    .hero-title em { font-style: italic; color: var(--accent); }
+    .hero-lead { margin: 0 0 24px; color: var(--text-muted); font-size: 1.03rem; max-width: 58ch; }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .hero-status { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--emerald); background: var(--emerald-soft); border: 1px solid rgba(52, 211, 153, 0.28); padding: 5px 12px; border-radius: 999px; margin-bottom: 16px; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); }
+
+    .sizzle-shell { background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); }
+    .sizzle-stage { position: relative; aspect-ratio: 16 / 9; background: radial-gradient(circle at 30% 20%, #1d2432, #090b10 75%); overflow: hidden; cursor: pointer; }
+    .sizzle-stage img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms ease, filter 400ms ease; filter: brightness(0.84) contrast(1.06); }
+    .sizzle-stage:hover img { transform: scale(1.03); filter: brightness(0.94) contrast(1.08); }
+    .sizzle-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,9,12,0.22) 0%, rgba(8,9,12,0.12) 45%, rgba(8,9,12,0.88) 100%); display: flex; flex-direction: column; justify-content: space-between; padding: 18px; }
+    .sizzle-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; background: rgba(8, 9, 12, 0.8); border: 1px solid rgba(255, 255, 255, 0.16); color: var(--text); }
+    .badge-accent { background: rgba(10, 12, 16, 0.86); border-color: var(--accent-border); color: #f3c87d; }
+    .play-fab { width: 64px; height: 64px; border-radius: 50%; background: rgba(224, 164, 68, 0.94); color: #090a0d; border: none; display: grid; place-items: center; margin: auto; box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55); transition: transform var(--transition), background var(--transition); }
+    .sizzle-stage:hover .play-fab { transform: scale(1.08); background: #f0b95f; }
+    .sizzle-caption { display: flex; flex-direction: column; gap: 4px; }
+    .sizzle-caption strong { font-size: 1rem; font-weight: 600; }
+    .sizzle-caption span { font-size: 0.8rem; color: var(--text-muted); }
+    .sizzle-switcher { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 12px; background: #0e1016; border-top: 1px solid var(--border); }
+    .sizzle-tab { text-align: left; padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); color: var(--text-muted); transition: all var(--transition); }
+    .sizzle-tab:hover { background: rgba(255, 255, 255, 0.06); color: var(--text); }
+    .sizzle-tab.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--text); }
+    .sizzle-tab-kicker { display: block; font-family: var(--font-mono); font-size: 0.65rem; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
+    .sizzle-tab-title { display: block; font-size: 0.78rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .proof-bar { margin-top: 34px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .proof-card { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 18px; }
+    .proof-val { font-family: var(--font-serif); font-size: 1.55rem; color: var(--text); line-height: 1.15; }
+    .proof-label { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn { min-height: 38px; padding: 0 15px; border-radius: 999px; background: var(--bg-elev); border: 1px solid var(--border); color: var(--text-muted); font-size: 0.82rem; font-weight: 500; transition: all var(--transition); }
+    .filter-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #0b0c10; font-weight: 600; }
+
+    .video-grid-16x9 { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .video-grid-9x16 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .media-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column; transition: transform var(--transition), border-color var(--transition), background var(--transition); }
+    .media-card:hover { transform: translateY(-3px); border-color: var(--border-strong); background: var(--bg-card-hover); }
+    .thumb-wrap { position: relative; background: #06070a; overflow: hidden; }
+    .ratio-16x9 { aspect-ratio: 16 / 9; }
+    .ratio-9x16 { aspect-ratio: 9 / 14; }
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 420ms ease; }
+    .media-card:hover .thumb-wrap img { transform: scale(1.04); }
+    .thumb-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,9,12,0.35) 0%, rgba(8,9,12,0.08) 45%, rgba(8,9,12,0.82) 100%); display: flex; flex-direction: column; justify-content: space-between; padding: 12px; }
+    .play-mini { width: 46px; height: 46px; border-radius: 50%; background: rgba(224, 164, 68, 0.92); color: #090a0d; border: none; display: grid; place-items: center; margin: auto; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
+    .card-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card-kicker { font-family: var(--font-mono); font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+    .card-title { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.32; }
+    .card-desc { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { padding: 3px 9px; border-radius: 6px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); font-size: 0.72rem; color: var(--text-muted); }
+    .card-footer { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+    .social-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .brand-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+    .brand-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .channel-list { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .channel-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 10px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); transition: background var(--transition), border-color var(--transition); }
+    .channel-item:hover { background: rgba(255, 255, 255, 0.07); border-color: var(--border-strong); }
+    .channel-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .channel-name { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+    .channel-sub { font-size: 0.76rem; color: var(--text-muted); }
+
+    .campaign-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .campaign-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; transition: transform var(--transition), border-color var(--transition); }
+    .campaign-card:hover { transform: translateY(-3px); border-color: var(--accent-border); }
+    .kpi-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .kpi-box { padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); }
+    .kpi-label { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; color: var(--text-dim); display: block; }
+    .kpi-val { font-size: 0.82rem; font-weight: 600; color: var(--placeholder-text); margin-top: 2px; display: block; }
+
+    .photo-notice { background: linear-gradient(135deg, rgba(224, 164, 68, 0.08), rgba(255, 255, 255, 0.02)); border: 1px dashed var(--accent-border); border-radius: var(--radius-md); padding: 18px 20px; margin-bottom: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .masonry-grid { column-count: 1; column-gap: 18px; }
+    .masonry-item { break-inside: avoid; margin-bottom: 18px; border-radius: var(--radius-md); background: var(--bg-card); border: 1px dashed var(--border-strong); overflow: hidden; cursor: pointer; transition: border-color var(--transition), transform var(--transition), background var(--transition); }
+    .masonry-item:hover { border-color: var(--accent); background: var(--bg-card-hover); transform: translateY(-2px); }
+    .photo-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 28px 20px; background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.015), rgba(255, 255, 255, 0.015) 12px, transparent 12px, transparent 24px); gap: 10px; }
+    .slot-tall { min-height: 320px; }
+    .slot-med { min-height: 240px; }
+    .slot-wide { min-height: 195px; }
+    .slot-icon { width: 44px; height: 44px; border-radius: 50%; background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent); display: grid; place-items: center; }
+
+    .cap-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .cap-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 22px; }
+    .cap-card h3 { margin: 0 0 8px; font-size: 1rem; }
+    .cap-card p { margin: 0 0 14px; font-size: 0.84rem; color: var(--text-muted); }
+
+    .legacy-banner { margin-top: 28px; background: linear-gradient(120deg, #141824 0%, #101218 100%); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+    .contact-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    .contact-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; }
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+    .form-input, .form-textarea, .form-select { width: 100%; background: #0c0e13; border: 1px solid var(--border-strong); border-radius: 10px; color: var(--text); padding: 11px 14px; font-family: inherit; font-size: 0.9rem; }
+    .form-textarea { min-height: 110px; resize: vertical; }
+    .form-input:focus, .form-textarea:focus, .form-select:focus { outline: none; border-color: var(--accent); }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(4, 5, 8, 0.84); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 18px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel { width: 100%; max-width: 920px; background: #101218; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); max-height: 92vh; display: flex; flex-direction: column; }
+    .modal-panel.vertical-panel { max-width: 440px; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+    .modal-close { width: 38px; height: 38px; border-radius: 50%; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: var(--text); display: grid; place-items: center; flex-shrink: 0; }
+    .modal-video-box { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+    .modal-video-box.is-vertical { aspect-ratio: 9 / 16; max-height: 68vh; margin: 0 auto; }
+    .modal-video-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .modal-foot { padding: 16px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--border); }
+
+    .drawer-backdrop { position: fixed; inset: 0; z-index: 110; background: rgba(4, 5, 8, 0.78); backdrop-filter: blur(6px); display: none; justify-content: flex-end; }
+    .drawer-backdrop.open { display: flex; }
+    .drawer-panel { width: 100%; max-width: 640px; height: 100%; background: #0f1117; border-left: 1px solid var(--border-strong); display: flex; flex-direction: column; overflow: hidden; }
+    .drawer-body { padding: 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; }
+    .framework-block { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px; }
+    .framework-step { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+    .framework-block h4 { margin: 0 0 8px; font-size: 1rem; }
+    .framework-block p { margin: 0; font-size: 0.9rem; color: var(--text-muted); }
+
+    .toast { position: fixed; right: 20px; bottom: 20px; z-index: 150; background: #171b24; border: 1px solid var(--accent-border); color: var(--text); padding: 12px 18px; border-radius: 12px; font-size: 0.86rem; box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 220ms ease, transform 220ms ease; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .site-footer { border-top: 1px solid var(--border); padding: 34px 0 48px; color: var(--text-dim); font-size: 0.82rem; }
+    .footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .hidden { display: none !important; }
+
+    @media (min-width: 640px) {
+      .video-grid-9x16 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .proof-bar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .masonry-grid { column-count: 2; }
+      .cap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .channel-list.two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 960px) {
+      .nav-links { display: flex; }
+      .menu-toggle { display: none; }
+      .hero-grid { grid-template-columns: 1.02fr 0.98fr; gap: 44px; }
+      .video-grid-16x9 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .video-grid-9x16 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .campaign-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .masonry-grid { column-count: 3; }
+      .cap-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .contact-grid { grid-template-columns: 1fr 1.15fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand"><span class="brand-dot" aria-hidden="true"></span><span>Jacob Buswell</span></a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#video" class="nav-link">Video &amp; Motion</a>
+        <a href="#social" class="nav-link">Social Media</a>
+        <a href="#campaigns" class="nav-link">Campaigns</a>
+        <a href="#photography" class="nav-link">Photography</a>
+        <a href="#capabilities" class="nav-link">Capabilities</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary btn-sm">Hire / Collaborate</a>
+        <button type="button" class="menu-toggle" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-menu-grid">
+        <a href="#video">Video &amp; Motion</a>
+        <a href="#social">Social Media</a>
+        <a href="#campaigns">Campaigns</a>
+        <a href="#photography">Photography</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-status"><span class="status-dot" aria-hidden="true"></span><span>Portland, OR &bull; Open to Senior Marketing, Media &amp; Creative Leadership</span></div>
+            <h1 class="hero-title">Where <em>cinema-grade</em> storytelling meets performance growth.</h1>
+            <p class="hero-lead">I'm Jacob Buswell—a hybrid marketing leader, multimedia producer, and paid media strategist with 10+ years behind the camera and 7+ years driving measurable pipeline across automotive/overland, mortgage, and nonprofit brands.</p>
+            <div class="hero-cta-row">
+              <a href="#video" class="btn btn-primary">Explore Featured Work</a>
+              <a href="#campaigns" class="btn btn-ghost">View Campaign Case Studies</a>
+              <a href="https://jacobbuswell.myportfolio.com/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Legacy Archive &nearr;</a>
+            </div>
+            <div class="placeholder-chip">[PLACEHOLDER: Drop in headline executive KPI, e.g., "$X.XM+ Paid Ad Spend Managed &bull; X.Xx Avg ROAS"]</div>
+          </div>
+
+          <div class="sizzle-shell">
+            <div class="sizzle-stage" id="heroSizzleStage" role="button" tabindex="0" aria-label="Play featured hero sizzle video">
+              <img id="heroPosterImg" src="https://i.ytimg.com/vi/gCnR_s9wcoE/hqdefault.jpg" alt="PAD Overland commercial showcase poster" />
+              <div class="sizzle-overlay">
+                <div class="sizzle-top-row">
+                  <span class="badge badge-accent" id="heroBadge">NEW RELEASE &bull; 16:9 COMMERCIAL</span>
+                  <span class="badge" id="heroDuration">0:26 &bull; PAD OVERLAND</span>
+                </div>
+                <button type="button" class="play-fab" id="heroPlayBtn" aria-label="Launch video lightbox">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+                </button>
+                <div class="sizzle-caption">
+                  <strong id="heroTitle">Tax-Free Outpost Campers + $1K Off Shipping!</strong>
+                  <span id="heroMeta">PAD Overland &bull; Commercial Spot, Direction &amp; Post-Production</span>
+                </div>
+              </div>
+            </div>
+            <div class="sizzle-switcher" id="heroSwitcher" role="tablist" aria-label="Switch featured sizzle reel">
+              <button type="button" class="sizzle-tab active" data-sizzle="0" role="tab" aria-selected="true"><span class="sizzle-tab-kicker">01 &bull; PAD Overland</span><span class="sizzle-tab-title">Outpost Campers Promo</span></button>
+              <button type="button" class="sizzle-tab" data-sizzle="1" role="tab" aria-selected="false"><span class="sizzle-tab-kicker">02 &bull; PAD Overland</span><span class="sizzle-tab-title">Winnebago Ekko Overhaul</span></button>
+              <button type="button" class="sizzle-tab" data-sizzle="2" role="tab" aria-selected="false"><span class="sizzle-tab-kicker">03 &bull; West Coast Collabs</span><span class="sizzle-tab-title">"Know About Me" Music Video</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="proof-bar">
+          <div class="proof-card"><div class="proof-val">10+ Yrs</div><div class="proof-label">Live Audio, Cinema Video &amp; Photography</div></div>
+          <div class="proof-card"><div class="proof-val">~7 Yrs</div><div class="proof-label">Meta Ads Strategy &amp; Funnel Execution</div></div>
+          <div class="proof-card"><div class="proof-val">~5 Yrs</div><div class="proof-label">Google Ads &amp; Search Acquisition</div></div>
+          <div class="proof-card"><div class="proof-val">3 Verticals</div><div class="proof-label">Automotive/Overland, Mortgage &amp; Nonprofit</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="video">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow eyebrow-pill">01 &bull; Video &amp; Motion Graphics</div><h2 class="section-title">Commercial films, music videos &amp; vertical reels.</h2></div>
+          <p class="section-sub">Elevated newest unposted work from PAD Overland and West Coast Collabs—cleanly separated into widescreen 16:9 brand films and 9:16 vertical short-form storytelling. Click any YouTube card to launch the lightbox player, or open Instagram Reels directly.</p>
+          <div class="filter-bar" id="videoFilterBar" role="group" aria-label="Filter video by format">
+            <button type="button" class="filter-btn active" data-filter="all">All Video (17)</button>
+            <button type="button" class="filter-btn" data-filter="16x9">16:9 Commercial &amp; Brand Films (7)</button>
+            <button type="button" class="filter-btn" data-filter="9x16">9:16 Vertical Short-Form Reels (10)</button>
+          </div>
+        </div>
+        <div id="videoBlock16x9">
+          <div class="sub-heading-row"><h3 class="sub-heading">16:9 Commercial, Brand &amp; Music Films</h3><span class="sub-heading-meta">Widescreen &bull; YouTube Lightbox + Channel Hubs</span></div>
+          <div class="video-grid-16x9" id="grid16x9"></div>
+        </div>
+        <div id="videoBlock9x16">
+          <div class="sub-heading-row"><h3 class="sub-heading">9:16 Vertical Short-Form Reels &amp; YouTube Shorts</h3><span class="sub-heading-meta">PAD Overland &bull; 2 YT Shorts + 8 Instagram Reels</span></div>
+          <div class="video-grid-9x16" id="grid9x16"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="social">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow eyebrow-pill">02 &bull; Social Media</div><h2 class="section-title">Managed B2B channels &amp; multi-account brand ecosystems.</h2></div>
+          <p class="section-sub">Organic growth, platform-native storytelling, and compliance-ready regional social management across Pro Automotive &amp; Diesel / PAD Overland, Movement Mortgage's Loan Officer network, and Trillium Family Services.</p>
+          <div class="filter-bar" id="socialFilterBar" role="group" aria-label="Filter social brands">
+            <button type="button" class="filter-btn active" data-social="all">All Ecosystems</button>
+            <button type="button" class="filter-btn" data-social="automotive">Automotive &amp; Overland (B2B)</button>
+            <button type="button" class="filter-btn" data-social="mortgage">Movement Mortgage (5 LOs)</button>
+            <button type="button" class="filter-btn" data-social="nonprofit">Trillium Family Services</button>
+          </div>
+        </div>
+        <div class="social-grid" id="socialGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="campaigns">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow eyebrow-pill">03 &bull; Campaigns Managed</div><h2 class="section-title">Full-funnel performance &amp; interactive case studies.</h2></div>
+          <p class="section-sub">Select any campaign below to open the 4-part executive case study drawer: <strong>Objective</strong>, <strong>Strategy &amp; Channels</strong>, <strong>Creative Execution</strong>, and <strong>Business Impact</strong>.</p>
+        </div>
+        <div class="campaign-grid" id="campaignGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="photography">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow eyebrow-pill">04 &bull; Photography</div><h2 class="section-title">Editorial &amp; commercial photography gallery.</h2></div>
+          <p class="section-sub">Dedicated responsive masonry architecture with category filters and a full-resolution lightbox viewer—intentionally left clear of unapproved images and pre-wired for your new photography drop-ins.</p>
+          <div class="filter-bar" id="photoFilterBar" role="group" aria-label="Filter photography categories">
+            <button type="button" class="filter-btn active" data-photo="all">All Slots (6)</button>
+            <button type="button" class="filter-btn" data-photo="automotive">Automotive &amp; Overland</button>
+            <button type="button" class="filter-btn" data-photo="editorial">Editorial &amp; Portraits</button>
+            <button type="button" class="filter-btn" data-photo="commercial">Commercial &amp; Brand</button>
+            <button type="button" class="filter-btn" data-photo="events">Live Events</button>
+          </div>
+        </div>
+        <div class="photo-notice">
+          <div>
+            <strong>New Photography Staging Area</strong>
+            <div style="font-size:0.84rem;color:var(--text-muted);margin-top:2px;">No photos added yet per your request. Drop high-res JPG/WebP assets into the <code>PHOTOGRAPHY_ITEMS</code> array in the page script—masonry layout, filters, and lightbox navigation are already active.</div>
+          </div>
+          <span class="placeholder-chip">[PLACEHOLDER: Ready for New Photography Uploads]</span>
+        </div>
+        <div class="masonry-grid" id="photoMasonry"></div>
+      </div>
+    </section>
+
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="section-head"><div><div class="eyebrow eyebrow-pill">05 &bull; Capabilities &amp; Tech Stack</div><h2 class="section-title">Built to own strategy, creative &amp; attribution end-to-end.</h2></div></div>
+        <div class="cap-grid">
+          <div class="cap-card">
+            <h3>Video, Audio &amp; Post-Production</h3>
+            <p>End-to-end commercial direction, multi-cam cinematography, sound design, color grading, and high-velocity vertical editing.</p>
+            <div class="tag-row"><span class="tag">Adobe Premiere Pro</span><span class="tag">After Effects</span><span class="tag">Photoshop</span><span class="tag">Lightroom</span><span class="tag">CapCut</span><span class="tag">Canva</span><span class="tag">Live Audio</span></div>
+          </div>
+          <div class="cap-card">
+            <h3>Paid Media &amp; Performance</h3>
+            <p>Full-funnel acquisition, creative A/B testing, CPA reduction, and regulated-industry compliant ad messaging.</p>
+            <div class="tag-row"><span class="tag">Meta Ads (~7 yrs)</span><span class="tag">Google Ads (~5 yrs)</span><span class="tag">Microsoft (Bing) Ads</span><span class="tag">A/B Testing</span><span class="tag">Lead Gen Funnels</span></div>
+          </div>
+          <div class="cap-card">
+            <h3>Social &amp; Content Operations</h3>
+            <p>Multi-brand channel architecture, editorial calendars, community management, and local search visibility.</p>
+            <div class="tag-row"><span class="tag">Meta Business Suite</span><span class="tag">YouTube Studio</span><span class="tag">Hootsuite</span><span class="tag">Later</span><span class="tag">Loomly</span><span class="tag">Google Business Profile</span></div>
+          </div>
+          <div class="cap-card">
+            <h3>CRM, RevOps &amp; Automation</h3>
+            <p>Connecting ad clicks to CRM lifecycle workflows, automated lead routing, and shop/pipeline reporting.</p>
+            <div class="tag-row"><span class="tag">HubSpot</span><span class="tag">Salesforce</span><span class="tag">Tekmetric</span><span class="tag">Zapier</span><span class="tag">Google Sites</span></div>
+          </div>
+        </div>
+        <div class="legacy-banner">
+          <div>
+            <div class="card-kicker" style="margin-bottom:4px;">Legacy Portfolio Archive</div>
+            <h3 style="margin:0 0 6px;font-size:1.2rem;">Need historical creative &amp; early agency/production reels?</h3>
+            <p style="margin:0;color:var(--text-muted);font-size:0.88rem;max-width:62ch;">This redesigned hub elevates my newest PAD Overland, Movement Mortgage, Trillium Family Services, and West Coast Collabs work. Visit my legacy Adobe Portfolio for additional historical pieces.</p>
+            <div style="margin-top:10px;"><span class="placeholder-chip">[PLACEHOLDER: Optional — add 2–3 specific legacy project titles from jacobbuswell.myportfolio.com]</span></div>
+          </div>
+          <a href="https://jacobbuswell.myportfolio.com/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Open Legacy Portfolio &nearr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head"><div><div class="eyebrow eyebrow-pill">06 &bull; Contact</div><h2 class="section-title">Let's build your next growth engine.</h2></div></div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3 style="margin:0 0 10px;font-size:1.15rem;">Direct Executive Contact</h3>
+            <p style="margin:0 0 18px;color:var(--text-muted);font-size:0.9rem;">Available for full-time leadership roles (Marketing Manager, Digital Media Manager, Paid Media / Content Strategist) and select commercial production engagements in the Pacific Northwest or remote.</p>
+            <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px;">
+              <div class="channel-item"><div class="channel-meta"><span class="channel-name">Direct Email</span><span class="channel-sub" id="emailDisplay">[PLACEHOLDER: jacob@yourdomain.com]</span></div><button type="button" class="btn btn-ghost btn-sm" id="copyEmailBtn">Copy</button></div>
+              <div class="channel-item"><div class="channel-meta"><span class="channel-name">LinkedIn Profile</span><span class="channel-sub">[PLACEHOLDER: https://linkedin.com/in/your-handle]</span></div><span class="badge">Add Link</span></div>
+              <div class="channel-item"><div class="channel-meta"><span class="channel-name">Downloadable Executive Resume</span><span class="channel-sub">[PLACEHOLDER: Link to Jacob_Buswell_Resume.pdf]</span></div><span class="badge">PDF</span></div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <h3 style="margin:0 0 14px;font-size:1.15rem;">Send a Project or Hiring Inquiry</h3>
+            <form id="contactForm" novalidate>
+              <div class="form-group"><label class="form-label" for="senderName">Your Name</label><input class="form-input" id="senderName" name="name" type="text" placeholder="Alex Morgan" required /></div>
+              <div class="form-group"><label class="form-label" for="senderEmail">Work Email</label><input class="form-input" id="senderEmail" name="email" type="email" placeholder="alex@company.com" required /></div>
+              <div class="form-group"><label class="form-label" for="inquiryType">Inquiry Focus</label><select class="form-select" id="inquiryType" name="type"><option value="Hiring / Full-Time Role">Hiring / Full-Time Marketing or Media Role</option><option value="Commercial Video & Reels">Commercial Video &amp; Short-Form Production</option><option value="Paid Media & Campaign Strategy">Paid Media &amp; Campaign Management</option><option value="Photography Booking">Photography Booking</option></select></div>
+              <div class="form-group"><label class="form-label" for="senderMsg">Message</label><textarea class="form-textarea" id="senderMsg" name="message" placeholder="Tell me about the role, campaign goals, or production timeline..." required></textarea></div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Send Inquiry</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>&copy; 2026 Jacob Buswell. All rights reserved.</span>
+      <span>Built for desktop &amp; iOS mobile &bull; Zero external script dependencies</span>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+    <div class="modal-panel" id="videoModalPanel">
+      <div class="modal-head">
+        <div><div class="card-kicker" id="videoModalKicker">PAD OVERLAND</div><strong id="videoModalTitle" style="font-size:0.98rem;">Video Title</strong></div>
+        <button type="button" class="modal-close" id="closeVideoModal" aria-label="Close video lightbox"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="modal-video-box" id="videoIframeHost"></div>
+      <div class="modal-foot"><div class="tag-row" id="videoModalTags"></div><a id="videoModalExternal" href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Open on YouTube &nearr;</a></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="photoModal" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
+    <div class="modal-panel" style="max-width:760px;">
+      <div class="modal-head">
+        <div><div class="card-kicker" id="photoModalCat">PHOTOGRAPHY SLOT</div><strong id="photoModalTitle" style="font-size:0.98rem;">Slot Title</strong></div>
+        <button type="button" class="modal-close" id="closePhotoModal" aria-label="Close photography lightbox"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div style="padding:36px 24px;text-align:center;background:#0a0c10;min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;">
+        <div class="slot-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <div style="font-family:var(--font-serif);font-size:1.35rem;" id="photoModalHeadline">Ready for High-Resolution Image</div>
+        <p style="margin:0;color:var(--text-muted);max-width:48ch;font-size:0.9rem;" id="photoModalDesc"></p>
+        <div class="placeholder-chip" id="photoModalPlaceholder"></div>
+      </div>
+      <div class="modal-foot">
+        <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-dim);" id="photoModalCounter">1 / 6</span>
+        <div style="display:flex;gap:8px;"><button type="button" class="btn btn-ghost btn-sm" id="photoPrevBtn">&larr; Prev</button><button type="button" class="btn btn-ghost btn-sm" id="photoNextBtn">Next &rarr;</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="campaignDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-panel">
+      <div class="modal-head">
+        <div><div class="card-kicker" id="drawerKicker">CAMPAIGN CASE STUDY</div><strong id="drawerTitle" style="font-size:1.05rem;">Campaign Title</strong></div>
+        <button type="button" class="modal-close" id="closeDrawerBtn" aria-label="Close case study drawer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      function makePosterSvg(c1, c2, glow, label) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient><radialGradient id="r" cx="72%" cy="28%" r="55%"><stop offset="0%" stop-color="${glow}" stop-opacity="0.34"/><stop offset="100%" stop-color="${glow}" stop-opacity="0"/></radialGradient></defs><rect width="800" height="450" fill="url(#g)"/><rect width="800" height="450" fill="url(#r)"/><g stroke="rgba(255,255,255,0.06)" stroke-width="1"><line x1="0" y1="150" x2="800" y2="150"/><line x1="0" y1="300" x2="800" y2="300"/><line x1="266" y1="0" x2="266" y2="450"/><line x1="533" y1="0" x2="533" y2="450"/></g><text x="40" y="408" fill="rgba(255,255,255,0.22)" font-family="monospace" font-size="16" letter-spacing="4">${label}</text></svg>`;
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      }
+
+      const POSTERS = {
+        hero: makePosterSvg("#101722", "#090b10", "#e0a444", "PAD OVERLAND • PNW COMMERCIAL"),
+        studio: makePosterSvg("#17141f", "#090a0e", "#e0a444", "CINEMA & SHORT-FORM PRODUCTION"),
+        arch: makePosterSvg("#0f1a1f", "#090b10", "#34d399", "FULL-FUNNEL PERFORMANCE CAMPAIGN")
+      };
+
+      const HERO_REELS = [
+        { id: "gCnR_s9wcoE", badge: "NEW RELEASE • 16:9 COMMERCIAL", duration: "0:26 • PAD OVERLAND", title: "Tax-Free Outpost Campers + $1K Off Shipping!", meta: "PAD Overland • Labor Day Commercial Spot, Direction & Post-Production", poster: "https://i.ytimg.com/vi/gCnR_s9wcoE/hqdefault.jpg", url: "https://youtu.be/gCnR_s9wcoE?is=rtsjq-crUp8ddULw", tags: ["Commercial Spot", "Premiere Pro", "PAD Overland", "589 Views"] },
+        { id: "I8Kpw9Y1Gjo", badge: "NEW BUILD FILM • 16:9", duration: "OCT 2026 • PAD OVERLAND", title: "Making a Heavy Winnebago Ekko Stop Like a Sports Car!", meta: "PAD Overland • 6-Piston Brakes & Full Suspension Overhaul Walkthrough", poster: "https://i.ytimg.com/vi/I8Kpw9Y1Gjo/hqdefault.jpg", url: "https://www.youtube.com/watch?v=I8Kpw9Y1Gjo", tags: ["Brand Film", "Cinematography", "Sound & Edit", "PAD Overland"] },
+        { id: "iULykL-iYLg", badge: "MUSIC VIDEO • 16:9", duration: "4:02 • WEST COAST COLLABS", title: "T&T featuring Five1 — \"Know About Me\" (Official Music Video)", meta: "West Coast Collabs • Direction, Cinematography & Color Grading", poster: "https://i.ytimg.com/vi/iULykL-iYLg/hqdefault.jpg", url: "https://www.youtube.com/watch?v=iULykL-iYLg", tags: ["Music Video", "West Coast Collabs", "Director / DP", "Color Grade"] }
+      ];
+
+      const VIDEOS_16X9 = [
+        { type: "youtube", videoId: "gCnR_s9wcoE", client: "PAD Overland", title: "Tax-Free Outpost Campers + $1K Off Shipping!", desc: "High-converting Labor Day promotional spot driving Pacific Northwest showroom pickups and nationwide shipping inquiries.", duration: "0:26", stats: "589 views • Aug 2026", url: "https://youtu.be/gCnR_s9wcoE?is=rtsjq-crUp8ddULw", tags: ["Commercial", "Premiere Pro", "Promo Funnel"], fallbackKey: "hero" },
+        { type: "youtube", videoId: "I8Kpw9Y1Gjo", client: "PAD Overland", title: "Making a Heavy Winnebago Ekko Stop Like a Sports Car!", desc: "Technical build breakdown covering Rotora HD 6-piston brakes, Agile Offroad Fox 2.5 suspension, and Deaver leaf springs.", duration: "16:9 Build", stats: "Oct 2026", url: "https://www.youtube.com/watch?v=I8Kpw9Y1Gjo", tags: ["Brand Film", "Product Storytelling", "B2B Overland"], fallbackKey: "studio" },
+        { type: "youtube", videoId: "iULykL-iYLg", client: "West Coast Collabs", title: "T&T ft. Five1 — \"Know About Me\" (Official Music Video)", desc: "Full-length official music video produced under West Coast Collabs featuring dynamic lighting and rhythmic editing.", duration: "4:02", stats: "YouTube", url: "https://www.youtube.com/watch?v=iULykL-iYLg", tags: ["Music Video", "Cinematography", "After Effects"], fallbackKey: "studio" },
+        { type: "youtube", videoId: "SqLranbfoYM", client: "West Coast Collabs", title: "Live @ Bar XV — Concert & Performance Recap", desc: "High-energy live concert recap capturing crowd atmosphere, stage lighting, and live audio synchronization.", duration: "2:00", stats: "Event Recap", url: "https://www.youtube.com/watch?v=SqLranbfoYM", tags: ["Live Event", "Multi-Cam", "Live Audio"], fallbackKey: "studio" },
+        { type: "youtube", videoId: "yZCRqgjqP0w", client: "Committed Films / West Coast Collabs", title: "Ashley & Kurt @ The Blockhouse (Portland, OR)", desc: "Second cinematographer capture and custom editorial color re-grade shot on location in Portland.", duration: "16:9 Film", stats: "2nd DP & Re-Grade", url: "https://www.youtube.com/watch?v=yZCRqgjqP0w", tags: ["2nd Cinematographer", "Color Grading", "Portland"], fallbackKey: "hero" },
+        { type: "channel", client: "YouTube Channel Hub", title: "West Coast Collabs (@westcoastcollabs)", desc: "Full archive of music videos, live performance recaps, and original audio/visual productions.", duration: "Channel", stats: "YouTube Hub", url: "https://youtube.com/@westcoastcollabs", tags: ["Channel Hub", "Music & Live", "Production"], placeholder: "", fallbackKey: "studio" },
+        { type: "channel", client: "YouTube Channel Hub", title: "Jacob Lance (@jacoblance85)", desc: "Personal creative channel showcasing independent video edits, motion tests, and multimedia experiments.", duration: "Channel", stats: "Direct Link", url: "https://youtube.com/@jacoblance85", tags: ["Personal Channel", "Video & Motion"], placeholder: "[PLACEHOLDER: Drop in top featured YouTube Video ID & project title from @jacoblance85]", fallbackKey: "hero" }
+      ];
+
+      const VIDEOS_9X16 = [
+        { type: "youtube-short", videoId: "_HmpwlgDYKs", client: "PAD Overland • YT Short", title: "Double the Power! Winnebago Ekko Battery & Inverter Upgrade", stats: "1,525 views • 0:27", url: "https://youtube.com/shorts/_HmpwlgDYKs?is=sdxl8bxbXEhVzW7y", tags: ["YouTube Shorts", "9:16 Vertical", "CapCut / Premiere"] },
+        { type: "youtube-short", videoId: "z6-Kn0BoWbA", client: "PAD Overland • YT Short", title: "QUIT Stopping For Gas: 45-Gallon Transit Fuel Tank Upgrade", stats: "332 views • 1:31", url: "https://youtube.com/shorts/z6-Kn0BoWbA?is=iZYOiN61YnRlIMez", tags: ["YouTube Shorts", "Product Hook", "9:16 Vertical"] },
+        { type: "ig-reel", reelId: "DekcumSjRZ_", client: "PAD Overland • IG Reel #01", title: "PAD Overland Featured Reel (DekcumSjRZ_)", url: "https://www.instagram.com/reel/DekcumSjRZ_/?obrf=cnJzb3hiMmVydnRy", placeholder: "[PLACEHOLDER: Reel Title, Hook & Reach/Views]", tags: ["IG Reels", "Short-Form", "Automotive"] },
+        { type: "ig-reel", reelId: "DedeaCOAnVa", client: "PAD Overland • IG Reel #02", title: "PAD Overland Featured Reel (DedeaCOAnVa)", url: "https://www.instagram.com/reel/DedeaCOAnVa/?mdxt=OW04eDczb2N5MGhz", placeholder: "[PLACEHOLDER: Reel Title, Hook & Reach/Views]", tags: ["IG Reels", "Overland Build", "CapCut"] },
+        { type: "ig-reel", reelId: "DeUrYDEjYMs", client: "PAD Overland • IG Reel #03", title: "PAD Overland Featured Reel (DeUrYDEjYMs)", url: "https://www.instagram.com/reel/DeUrYDEjYMs/?cplk=MWJ3ZzZuMDFlanc5ZA==", placeholder: "[PLACEHOLDER: Reel Title, Hook & Reach/Views]", tags: ["IG Reels", "Shop Showcase", "9:16"] },
+        { type: "ig-reel", reelId: "DeBsjhVlGrG", client: "PAD Overland • IG Reel #04", title: "PAD Overland Featured Reel (DeBsjhVlGrG)", url: "https://www.instagram.com/reel/DeBsjhVlGrG/?vrfl=dzNyZzkyNW5vZGJ5", placeholder: "[PLACEHOLDER: Reel Title, Hook & Reach/Views]", tags: ["IG Reels", "Motion & Edit", "B2B"] },
+        { type: "ig-reel", reelId: "Dd60kVoikpj", client: "PAD Overland • IG Reel #05", title: "PAD Overland Featured Reel (Dd60kVoikpj)", url: "https://www.instagram.com/reel/Dd60kVoikpj/?srtk=c2ppcXN2dnlyNmQ2", placeholder: "[PLACEHOLDER: Reel Title, Hook & Reach/Views]", tags: ["IG Reels", "Suspension", "Vertical"] },
+        { type: "ig-reel", reelId: "Ddp3ooXEZ7z", client: "PAD Overland • IG Reel #06", title: "PAD Overland Featured Reel (Ddp3ooXEZ7z)", url: "https://www.instagram.com/reel/Ddp3ooXEZ7z/?cplk=NjN0cmFjYzIwOHV3", placeholder: "[PLACEHOLDER: Reel Title, Hook & Reach/Views]", tags: ["IG Reels", "Shop Culture", "9:16"] },
+        { type: "ig-reel", reelId: "DdZ_aTniPn2", client: "PAD Overland • IG Reel #07", title: "PAD Overland Featured Reel (DdZ_aTniPn2)", url: "https://www.instagram.com/reel/DdZ_aTniPn2/?dlrf=MWoxcTdlZmVxNWJzYQ==", placeholder: "[PLACEHOLDER: Reel Title, Hook & Reach/Views]", tags: ["IG Reels", "Rig Reveal", "Premiere Pro"] },
+        { type: "ig-reel", reelId: "DdHw1HbipMx", client: "PAD Overland • IG Reel #08", title: "PAD Overland Featured Reel (DdHw1HbipMx)", url: "https://www.instagram.com/reel/DdHw1HbipMx/?psln=dGRhYTVnbnpmMThw", placeholder: "[PLACEHOLDER: Reel Title, Hook & Reach/Views]", tags: ["IG Reels", "Storytelling", "9:16"] }
+      ];
+
+      const SOCIAL_ECOSYSTEMS = [
+        { id: "pad-overland", category: "automotive", kicker: "B2B Automotive & Overland", brand: "PAD Overland", role: "Digital Media, Video Production & Channel Growth", summary: "Built platform-native YouTube build breakdowns, Shorts, and Instagram/Facebook Reels showcasing Winnebago Ekko, Ford Transit, and Mercedes Sprinter overland upgrades in Scappoose, OR.", placeholder: "[PLACEHOLDER: Add PAD Overland follower growth %, avg Reel reach, or inbound shop inquiries]", channels: [{ name: "PAD Overland — YouTube", platform: "YouTube Channel", url: "https://youtube.com/@padoverland?si=bydmyKihENNJjBS7" }, { name: "PAD Overland — Instagram", platform: "Instagram (@padoverland)", url: "https://www.instagram.com/padoverland?srtk=MTZtNG9rYzR4d282eA==" }, { name: "PAD Overland — Facebook", platform: "Facebook Page", url: "https://www.facebook.com/share/14bkhVwGPbm/?mibextid=wwXIfr" }] },
+        { id: "pro-auto-diesel", category: "automotive", kicker: "B2B Automotive & Diesel", brand: "Pro Automotive & Diesel", role: "Multi-Brand Social & Local Visibility Management", summary: "Managed parent-shop social presence alongside PAD Overland and PAD Heavy Diesel, pairing educational service content with local Pacific Northwest community engagement.", placeholder: "[PLACEHOLDER: Add Pro Automotive & Diesel monthly reach, engagement rate, or GBP clicks]", channels: [{ name: "Pro Automotive & Diesel — Instagram", platform: "Instagram (@proautomotivediesel)", url: "https://www.instagram.com/proautomotivediesel?exln=cTM5NjJnZXB6MDd0" }, { name: "Pro Automotive & Diesel — Facebook", platform: "Facebook Page", url: "https://www.facebook.com/share/1J4vkaYJan/?mibextid=wwXIfr" }] },
+        { id: "movement-mortgage", category: "mortgage", kicker: "Regional Mortgage Network • 5 Loan Officers", brand: "Movement Mortgage — LO Social Channels", role: "Regional Marketing Coordinator (~4 Years)", summary: "Directed compliant, localized social calendars, market-update content, and co-branded real estate partner storytelling across five individual Loan Officer Facebook channels.", placeholder: "[PLACEHOLDER: Add aggregate LO page reach, engagement lift, or co-marketing lead volume]", twoCol: true, channels: [{ name: "Bill Peterson", platform: "Facebook • Loan Officer", url: "https://www.facebook.com/share/1C97g6tpNZ/?mibextid=wwXIfr" }, { name: "Kevin Sliker", platform: "Facebook • Loan Officer", url: "https://www.facebook.com/share/1EABS4udK2/?mibextid=wwXIfr" }, { name: "Larry Urbanski", platform: "Facebook • Loan Officer", url: "https://www.facebook.com/share/1PVw61HhR9/?mibextid=wwXIfr" }, { name: "Paul Geske", platform: "Facebook • Loan Officer", url: "https://www.facebook.com/share/1HJf56Q4A7/?mibextid=wwXIfr" }, { name: "Don MacKay", platform: "Facebook • Loan Officer", url: "https://www.facebook.com/share/1E1jNour45/?mibextid=wwXIfr" }] },
+        { id: "trillium", category: "nonprofit", kicker: "Nonprofit & Behavioral Healthcare", brand: "Trillium Family Services", role: "Social Media Specialist", summary: "Stewarded mission-driven community storytelling, mental health awareness campaigns, donor engagement, and talent recruitment content across Facebook and Instagram.", placeholder: "[PLACEHOLDER: Add Trillium audience growth %, campaign impressions, or recruitment CTR]", channels: [{ name: "Trillium Family Services — Facebook", platform: "Facebook Page", url: "https://www.facebook.com/share/1Er6MvKxhv/?mibextid=wwXIfr" }, { name: "Trillium Family Services — Instagram", platform: "Instagram (@trilliumfamilyservices)", url: "https://www.instagram.com/trilliumfamilyservices?mdxt=amF1c3V6ZHJtZjJz" }] }
+      ];
+
+      const CAMPAIGNS = [
+        { id: "google-sites-hub", kicker: "NEW CAMPAIGN HUB • GOOGLE SITES", title: "Featured Campaign Landing Pages, Ad Libraries & Decks", posterKey: "arch", tags: ["Google Sites", "Landing Pages", "Ad Libraries", "Decks"], liveUrl: "https://sites.google.com/u/0/d/1Q3QdoMWYT0EINntllfGLAmXVrrlpPqGJ/p/19ZityBpk1YFLmYS6XD3jZaMwchtJu5D8/edit?hl=en&pli=1&authuser=0", liveNote: "[PLACEHOLDER: Note — This link currently points to a private Google Sites /edit URL. Swap with your published public site URL before sharing with recruiters.]", kpis: [{ label: "ROAS / ROI", value: "[PLACEHOLDER: X.Xx ROAS]" }, { label: "CPA / CPL", value: "[PLACEHOLDER: $XX.XX CPL]" }, { label: "Lead Volume", value: "[PLACEHOLDER: XXX+ Leads]" }, { label: "Conv. Rate", value: "[PLACEHOLDER: X.X% CVR]" }], framework: { objective: "[PLACEHOLDER: State the core campaign goal featured in your Google Sites hub—e.g., generate qualified leads, launch a new regional product line, or lower cost-per-acquisition across paid channels.]", strategy: "Multi-channel acquisition pairing dedicated conversion landing pages with segmented audience targeting across Meta Ads, Google Search, and retargeting funnels.", execution: "Built cohesive landing page architecture, modular ad creative variants (static + short-form video), and executive stakeholder reporting decks housed in the linked Google Sites showcase.", impact: "[PLACEHOLDER: Drop in verified ROAS, CPA reduction %, total qualified leads, and landing page conversion rate from your campaign deck.]" } },
+        { id: "movement-full-funnel", kicker: "MORTGAGE & FINTECH • META + GOOGLE ADS", title: "Movement Mortgage — Full-Funnel Loan Officer Paid Media Suite", posterKey: "arch", tags: ["Meta Ads", "Google Ads", "First-Time Buyers", "HELOC / DSCR / DPA"], liveUrl: "https://www.facebook.com/share/1C97g6tpNZ/?mibextid=wwXIfr", liveNote: "View live regional Loan Officer channel example (Bill Peterson).", kpis: [{ label: "Programs", value: "4 Loan Funnels" }, { label: "CPA", value: "[PLACEHOLDER: $XX.XX CPA]" }, { label: "Lead Volume", value: "[PLACEHOLDER: XXX+ Inquiries]" }, { label: "Conv. Rate", value: "[PLACEHOLDER: X.X% Lead-to-App]" }], framework: { objective: "Generate compliant, high-intent borrower leads for regional Loan Officers across four core mortgage products: First-Time Homebuyers, HELOCs, DSCR Loans, and Down-Payment Assistance (DPA) Programs.", strategy: "Architected distinct Meta Ads Manager (Housing Special Ad Category compliant) and Google Search campaigns with localized geo-targeting, intent-matched ad groups, and CRM lead routing into HubSpot/Salesforce.", execution: "Designed thumb-stopping educational carousels, rate/program explainers, and lead-form funnels tailored to each borrower persona while maintaining strict mortgage compliance standards.", impact: "[PLACEHOLDER: Insert verified CPA reduction %, lead volume per quarter, click-through rate (CTR), and funded-loan attribution metrics.]" } },
+        { id: "pad-outpost-promo", kicker: "B2B AUTOMOTIVE & OVERLAND • VIDEO + SOCIAL FUNNEL", title: "PAD Overland — Outpost Campers Promotional & Build Launch", posterKey: "hero", tags: ["YouTube", "IG Reels", "Promo Offer", "Local + National"], liveUrl: "https://youtu.be/gCnR_s9wcoE?is=rtsjq-crUp8ddULw", liveNote: "Watch the live Outpost Campers Labor Day commercial spot on YouTube.", kpis: [{ label: "Offer", value: "$1K Off + Tax-Free OR" }, { label: "Top Short", value: "1,525+ Views (Ekko)" }, { label: "Shop Leads", value: "[PLACEHOLDER: XX Inquiries]" }, { label: "Conv. Rate", value: "[PLACEHOLDER: X.X% Quote Rate]" }], framework: { objective: "Accelerate in-stock Outpost Camper inventory turnover and custom Winnebago Ekko / Sprinter build bookings at PAD Overland's Scappoose, Oregon headquarters.", strategy: "Combined high-urgency promotional hooks ($1,000 off nationwide shipping + tax-free Oregon pickup) with technical authority videos (6-piston brake overhauls, Lithionics battery/inverter installs, 45-gallon fuel tanks) distributed across YouTube, Shorts, Instagram Reels, and Facebook.", execution: "Shot, edited, and deployed cohesive 16:9 hero spots and 9:16 vertical hooks with clear shop-tour and padoverland.com reservation CTAs.", impact: "[PLACEHOLDER: Add verified camper inquiries, custom build quotes booked, ROAS on boosted Reels, or website referral conversions.]" } },
+        { id: "trillium-recruitment", kicker: "NONPROFIT HEALTHCARE • PAID RECRUITMENT & AWARENESS", title: "Trillium Family Services — Recruitment & Mission Campaigns", posterKey: "studio", tags: ["Meta Ads", "Google Ads", "Recruitment", "Nonprofit"], liveUrl: "https://www.instagram.com/trilliumfamilyservices?mdxt=amF1c3V6ZHJtZjJz", liveNote: "View live Trillium Family Services Instagram channel.", kpis: [{ label: "Channels", value: "Meta + Google Ads" }, { label: "Cost / Apply", value: "[PLACEHOLDER: $XX.XX CPA]" }, { label: "Applicants", value: "[PLACEHOLDER: XXX+ Applies]" }, { label: "Reach", value: "[PLACEHOLDER: XXXK Impr.]" }], framework: { objective: "Increase qualified clinical and behavioral-health job applications while elevating community awareness and trust for Trillium Family Services across Oregon.", strategy: "Deployed targeted Meta recruitment ads and Google Search campaigns paired with empathetic organic storytelling across Facebook and Instagram.", execution: "Produced mission-aligned graphics, short-form spotlight assets, and audience-tested ad copy calibrated for healthcare professionals and community stakeholders.", impact: "[PLACEHOLDER: Insert verified cost-per-application, applicant volume increase %, and organic engagement lift.]" } }
+      ];
+
+      const PHOTOGRAPHY_ITEMS = [
+        { id: "photo-1", category: "automotive", catLabel: "Automotive & Overland", title: "Slot 01 — Overland Rig Feature", aspectClass: "slot-tall", ratioLabel: "4:5 Portrait", desc: "Reserved for a vertical editorial hero shot of a custom Sprinter, Winnebago Ekko, or overland build.", placeholder: "[PLACEHOLDER: Drop high-res JPG/WebP + Camera/Lens EXIF + Location]" },
+        { id: "photo-2", category: "editorial", catLabel: "Editorial & Portraits", title: "Slot 02 — Executive / Artist Portrait", aspectClass: "slot-med", ratioLabel: "4:3 Editorial", desc: "Reserved for studio or environmental portraiture highlighting lighting control and color grading.", placeholder: "[PLACEHOLDER: Drop high-res Portrait JPG/WebP + Lighting Setup Notes]" },
+        { id: "photo-3", category: "commercial", catLabel: "Commercial & Brand", title: "Slot 03 — Commercial Product Detail", aspectClass: "slot-wide", ratioLabel: "3:2 Landscape", desc: "Reserved for crisp commercial product, fabrication, or brand lifestyle photography.", placeholder: "[PLACEHOLDER: Drop high-res Commercial JPG/WebP + Client Name]" },
+        { id: "photo-4", category: "events", catLabel: "Live Events", title: "Slot 04 — Concert & Live Performance", aspectClass: "slot-tall", ratioLabel: "4:5 Live", desc: "Reserved for low-light concert, stage, or live event photography capturing motion and atmosphere.", placeholder: "[PLACEHOLDER: Drop high-res Live Event JPG/WebP + Venue/Date]" },
+        { id: "photo-5", category: "automotive", catLabel: "Automotive & Overland", title: "Slot 05 — Workshop / Suspension Detail", aspectClass: "slot-wide", ratioLabel: "16:10 Detail", desc: "Reserved for mechanical detail photography (suspension, brakes, off-grid power systems).", placeholder: "[PLACEHOLDER: Drop high-res Detail JPG/WebP + Build Spec Caption]" },
+        { id: "photo-6", category: "commercial", catLabel: "Commercial & Brand", title: "Slot 06 — Pacific Northwest Lifestyle", aspectClass: "slot-med", ratioLabel: "1:1 Square", desc: "Reserved for brand campaign or outdoor Pacific Northwest lifestyle photography.", placeholder: "[PLACEHOLDER: Drop high-res Lifestyle JPG/WebP + Campaign Context]" }
+      ];
+
+      let activeHeroIndex = 0;
+      let filteredPhotos = PHOTOGRAPHY_ITEMS.slice();
+      let activePhotoIdx = 0;
+
+      function esc(str) { return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("show"), 3200);
+      }
+
+      function setHeroReel(idx) {
+        activeHeroIndex = idx;
+        const r = HERO_REELS[idx];
+        const img = document.getElementById("heroPosterImg");
+        img.src = r.poster;
+        img.onerror = () => { img.src = POSTERS.hero; };
+        document.getElementById("heroBadge").textContent = r.badge;
+        document.getElementById("heroDuration").textContent = r.duration;
+        document.getElementById("heroTitle").textContent = r.title;
+        document.getElementById("heroMeta").textContent = r.meta;
+        document.querySelectorAll("#heroSwitcher .sizzle-tab").forEach((btn, i) => {
+          const isAct = i === idx;
+          btn.classList.toggle("active", isAct);
+          btn.setAttribute("aria-selected", String(isAct));
+        });
+      }
+
+      document.getElementById("heroSwitcher").addEventListener("click", (e) => {
+        const btn = e.target.closest(".sizzle-tab");
+        if (btn) setHeroReel(Number(btn.dataset.sizzle));
+      });
+
+      function openHeroVideo() {
+        const r = HERO_REELS[activeHeroIndex];
+        openVideoLightbox({ videoId: r.id, kicker: r.duration, title: r.title, tags: r.tags, url: r.url, isVertical: false });
+      }
+      document.getElementById("heroSizzleStage").addEventListener("click", openHeroVideo);
+      document.getElementById("heroSizzleStage").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openHeroVideo(); } });
+
+      function renderVideos16x9() {
+        const host = document.getElementById("grid16x9");
+        host.innerHTML = VIDEOS_16X9.map((v, idx) => {
+          const thumbSrc = v.type === "youtube" ? `https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg` : POSTERS[v.fallbackKey];
+          const actionBtn = v.type === "youtube"
+            ? `<button type="button" class="btn btn-primary btn-sm" data-play16="${idx}">Play Lightbox</button>`
+            : `<a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View Live Channel &nearr;</a>`;
+          const playOverlay = v.type === "youtube"
+            ? `<button type="button" class="play-mini" data-play16="${idx}" aria-label="Play ${esc(v.title)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg></button>`
+            : "";
+          return `<article class="media-card"><div class="thumb-wrap ratio-16x9"><img src="${esc(thumbSrc)}" alt="${esc(v.title)}" loading="lazy" data-fallback-key="${esc(v.fallbackKey)}" /><div class="thumb-shade"><div class="sizzle-top-row"><span class="badge">${esc(v.duration)}</span><span class="badge">${esc(v.stats)}</span></div>${playOverlay}</div></div><div class="card-body"><div class="card-kicker">${esc(v.client)}</div><h4 class="card-title">${esc(v.title)}</h4><p class="card-desc">${esc(v.desc)}</p>${v.placeholder ? `<div class="placeholder-chip">${esc(v.placeholder)}</div>` : ""}<div class="tag-row">${v.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div><div class="card-footer">${actionBtn}<a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Live Asset &nearr;</a></div></div></article>`;
+        }).join("");
+        host.querySelectorAll("img[data-fallback-key]").forEach((img) => {
+          img.addEventListener("error", () => { const fb = POSTERS[img.dataset.fallbackKey] || POSTERS.studio; if (img.src !== fb) img.src = fb; });
+        });
+      }
+
+      function renderVideos9x16() {
+        const host = document.getElementById("grid9x16");
+        host.innerHTML = VIDEOS_9X16.map((v, idx) => {
+          const isShort = v.type === "youtube-short";
+          const thumbSrc = isShort ? `https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg` : (idx % 2 === 0 ? POSTERS.studio : POSTERS.hero);
+          const badgeText = isShort ? "YT SHORT • 9:16" : "IG REEL • 9:16";
+          const primaryAction = isShort
+            ? `<button type="button" class="btn btn-primary btn-sm" style="width:100%;" data-play9="${idx}">Play Vertical Lightbox</button>`
+            : `<a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" style="width:100%;">View Live Reel &nearr;</a>`;
+          return `<article class="media-card"><div class="thumb-wrap ratio-9x16"><img src="${esc(thumbSrc)}" alt="${esc(v.title)}" loading="lazy" data-fallback-key="studio" /><div class="thumb-shade"><div class="sizzle-top-row"><span class="badge ${isShort ? 'badge-accent' : ''}">${badgeText}</span></div>${isShort ? `<button type="button" class="play-mini" data-play9="${idx}" aria-label="Play ${esc(v.title)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg></button>` : ""}<div style="font-size:0.74rem;color:var(--text-muted);font-family:var(--font-mono);">${isShort ? esc(v.stats) : `ID: ${esc(v.reelId)}`}</div></div></div><div class="card-body"><div class="card-kicker">${esc(v.client)}</div><h4 class="card-title" style="font-size:0.9rem;">${esc(v.title)}</h4>${v.placeholder ? `<div class="placeholder-chip">${esc(v.placeholder)}</div>` : ""}<div class="tag-row">${v.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div><div class="card-footer" style="padding-top:10px;">${primaryAction}</div></div></article>`;
+        }).join("");
+        host.querySelectorAll("img[data-fallback-key]").forEach((img) => {
+          img.addEventListener("error", () => { if (img.src !== POSTERS.studio) img.src = POSTERS.studio; });
+        });
+      }
+
+      document.getElementById("videoFilterBar").addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        const mode = btn.dataset.filter;
+        document.querySelectorAll("#videoFilterBar .filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+        document.getElementById("videoBlock16x9").classList.toggle("hidden", mode === "9x16");
+        document.getElementById("videoBlock9x16").classList.toggle("hidden", mode === "16x9");
+      });
+
+      document.getElementById("grid16x9").addEventListener("click", (e) => {
+        const trigger = e.target.closest("[data-play16]");
+        if (!trigger) return;
+        const v = VIDEOS_16X9[Number(trigger.dataset.play16)];
+        openVideoLightbox({ videoId: v.videoId, kicker: `${v.client} • ${v.duration}`, title: v.title, tags: v.tags, url: v.url, isVertical: false });
+      });
+
+      document.getElementById("grid9x16").addEventListener("click", (e) => {
+        const trigger = e.target.closest("[data-play9]");
+        if (!trigger) return;
+        const v = VIDEOS_9X16[Number(trigger.dataset.play9)];
+        openVideoLightbox({ videoId: v.videoId, kicker: `${v.client} • ${v.stats}`, title: v.title, tags: v.tags, url: v.url, isVertical: true });
+      });
+
+      const videoModal = document.getElementById("videoModal");
+      const videoIframeHost = document.getElementById("videoIframeHost");
+      const videoModalPanel = document.getElementById("videoModalPanel");
+
+      function openVideoLightbox({ videoId, kicker, title, tags, url, isVertical }) {
+        document.getElementById("videoModalKicker").textContent = kicker;
+        document.getElementById("videoModalTitle").textContent = title;
+        document.getElementById("videoModalTags").innerHTML = tags.map(t => `<span class="tag">${esc(t)}</span>`).join("");
+        document.getElementById("videoModalExternal").href = url;
+        videoModalPanel.classList.toggle("vertical-panel", Boolean(isVertical));
+        videoIframeHost.classList.toggle("is-vertical", Boolean(isVertical));
+        videoIframeHost.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0" title="${esc(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        videoModal.classList.add("open");
+      }
+
+      function closeVideoLightbox() { videoModal.classList.remove("open"); videoIframeHost.innerHTML = ""; }
+      document.getElementById("closeVideoModal").addEventListener("click", closeVideoLightbox);
+      videoModal.addEventListener("click", (e) => { if (e.target === videoModal) closeVideoLightbox(); });
+
+      function renderSocial(filter = "all") {
+        const host = document.getElementById("socialGrid");
+        const items = filter === "all" ? SOCIAL_ECOSYSTEMS : SOCIAL_ECOSYSTEMS.filter(s => s.category === filter);
+        host.innerHTML = items.map(item => `<article class="brand-card"><div class="brand-card-head"><div><div class="card-kicker">${esc(item.kicker)}</div><h3 style="margin:4px 0 2px;font-size:1.2rem;">${esc(item.brand)}</h3><div style="font-size:0.8rem;color:var(--text-dim);">${esc(item.role)}</div></div><span class="badge badge-accent">${item.channels.length} ${item.channels.length === 1 ? 'Channel' : 'Channels'}</span></div><p class="card-desc">${esc(item.summary)}</p><div class="placeholder-chip">${esc(item.placeholder)}</div><div class="channel-list ${item.twoCol ? 'two-col' : ''}">${item.channels.map(ch => `<a class="channel-item" href="${esc(ch.url)}" target="_blank" rel="noopener noreferrer"><div class="channel-meta"><span class="channel-name">${esc(ch.name)}</span><span class="channel-sub">${esc(ch.platform)}</span></div><span class="badge">View Live &nearr;</span></a>`).join("")}</div></article>`).join("");
+      }
+
+      document.getElementById("socialFilterBar").addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        document.querySelectorAll("#socialFilterBar .filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderSocial(btn.dataset.social);
+      });
+
+      function renderCampaigns() {
+        const host = document.getElementById("campaignGrid");
+        host.innerHTML = CAMPAIGNS.map((c, idx) => `<article class="campaign-card"><div class="thumb-wrap ratio-16x9"><img src="${esc(POSTERS[c.posterKey])}" alt="${esc(c.title)}" loading="lazy" /><div class="thumb-shade"><div class="sizzle-top-row"><span class="badge badge-accent">${esc(c.kicker)}</span></div><div class="tag-row">${c.tags.map(t => `<span class="badge">${esc(t)}</span>`).join("")}</div></div></div><div class="card-body"><h3 class="card-title" style="font-size:1.12rem;">${esc(c.title)}</h3><div class="kpi-strip">${c.kpis.map(k => `<div class="kpi-box"><span class="kpi-label">${esc(k.label)}</span><span class="kpi-val">${esc(k.value)}</span></div>`).join("")}</div><div class="card-footer"><button type="button" class="btn btn-primary btn-sm" data-open-campaign="${idx}">Open 4-Part Case Study</button><a href="${esc(c.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">View Live Asset &nearr;</a></div></div></article>`).join("");
+      }
+
+      const drawer = document.getElementById("campaignDrawer");
+      function openCampaignDrawer(idx) {
+        const c = CAMPAIGNS[idx];
+        document.getElementById("drawerKicker").textContent = c.kicker;
+        document.getElementById("drawerTitle").textContent = c.title;
+        document.getElementById("drawerBody").innerHTML = `<div class="tag-row">${c.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div><div class="kpi-strip">${c.kpis.map(k => `<div class="kpi-box"><span class="kpi-label">${esc(k.label)}</span><span class="kpi-val">${esc(k.value)}</span></div>`).join("")}</div><div class="framework-block"><div class="framework-step">01 &bull; Objective</div><h4>Business &amp; Acquisition Goal</h4><p>${esc(c.framework.objective)}</p></div><div class="framework-block"><div class="framework-step">02 &bull; Strategy &amp; Channels</div><h4>Targeting, Funnel &amp; Media Mix</h4><p>${esc(c.framework.strategy)}</p></div><div class="framework-block"><div class="framework-step">03 &bull; Creative Execution</div><h4>Production, Messaging &amp; Assets</h4><p>${esc(c.framework.execution)}</p></div><div class="framework-block"><div class="framework-step">04 &bull; Business Impact</div><h4>ROAS, CPA, Lead Volume &amp; Conversion Rate</h4><p>${esc(c.framework.impact)}</p></div><div class="placeholder-chip">${esc(c.liveNote)}</div><div><a href="${esc(c.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">View Live Campaign Asset &nearr;</a></div>`;
+        drawer.classList.add("open");
+      }
+
+      function closeCampaignDrawer() { drawer.classList.remove("open"); }
+      document.getElementById("campaignGrid").addEventListener("click", (e) => { const btn = e.target.closest("[data-open-campaign]"); if (btn) openCampaignDrawer(Number(btn.dataset.openCampaign)); });
+      document.getElementById("closeDrawerBtn").addEventListener("click", closeCampaignDrawer);
+      drawer.addEventListener("click", (e) => { if (e.target === drawer) closeCampaignDrawer(); });
+
+      function renderPhotography(filter = "all") {
+        filteredPhotos = filter === "all" ? PHOTOGRAPHY_ITEMS.slice() : PHOTOGRAPHY_ITEMS.filter(p => p.category === filter);
+        const host = document.getElementById("photoMasonry");
+        host.innerHTML = filteredPhotos.map((p, idx) => `<article class="masonry-item" data-photo-idx="${idx}" tabindex="0" role="button" aria-label="Inspect ${esc(p.title)}"><div class="photo-slot ${p.aspectClass}"><div class="slot-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg></div><span class="badge">${esc(p.catLabel)} &bull; ${esc(p.ratioLabel)}</span><strong style="font-size:0.95rem;">${esc(p.title)}</strong><p style="margin:0;font-size:0.8rem;color:var(--text-muted);max-width:30ch;">${esc(p.desc)}</p><div class="placeholder-chip">${esc(p.placeholder)}</div></div></article>`).join("");
+      }
+
+      const photoModal = document.getElementById("photoModal");
+      function openPhotoLightbox(idx) {
+        if (!filteredPhotos.length) return;
+        activePhotoIdx = (idx + filteredPhotos.length) % filteredPhotos.length;
+        const p = filteredPhotos[activePhotoIdx];
+        document.getElementById("photoModalCat").textContent = `${p.catLabel} • ${p.ratioLabel}`;
+        document.getElementById("photoModalTitle").textContent = p.title;
+        document.getElementById("photoModalHeadline").textContent = p.title;
+        document.getElementById("photoModalDesc").textContent = p.desc;
+        document.getElementById("photoModalPlaceholder").textContent = p.placeholder;
+        document.getElementById("photoModalCounter").textContent = `${activePhotoIdx + 1} / ${filteredPhotos.length}`;
+        photoModal.classList.add("open");
+      }
+
+      function closePhotoLightbox() { photoModal.classList.remove("open"); }
+      document.getElementById("photoFilterBar").addEventListener("click", (e) => { const btn = e.target.closest(".filter-btn"); if (!btn) return; document.querySelectorAll("#photoFilterBar .filter-btn").forEach(b => b.classList.toggle("active", b === btn)); renderPhotography(btn.dataset.photo); });
+      document.getElementById("photoMasonry").addEventListener("click", (e) => { const item = e.target.closest("[data-photo-idx]"); if (item) openPhotoLightbox(Number(item.dataset.photoIdx)); });
+      document.getElementById("photoMasonry").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { const item = e.target.closest("[data-photo-idx]"); if (item) { e.preventDefault(); openPhotoLightbox(Number(item.dataset.photoIdx)); } } });
+      document.getElementById("photoPrevBtn").addEventListener("click", () => openPhotoLightbox(activePhotoIdx - 1));
+      document.getElementById("photoNextBtn").addEventListener("click", () => openPhotoLightbox(activePhotoIdx + 1));
+      document.getElementById("closePhotoModal").addEventListener("click", closePhotoLightbox);
+      photoModal.addEventListener("click", (e) => { if (e.target === photoModal) closePhotoLightbox(); });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { closeVideoLightbox(); closePhotoLightbox(); closeCampaignDrawer(); }
+        else if (photoModal.classList.contains("open")) {
+          if (e.key === "ArrowLeft") openPhotoLightbox(activePhotoIdx - 1);
+          if (e.key === "ArrowRight") openPhotoLightbox(activePhotoIdx + 1);
+        }
+      });
+
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      mobileMenuBtn.addEventListener("click", () => { const open = mobileMenu.classList.toggle("open"); mobileMenuBtn.setAttribute("aria-expanded", String(open)); });
+      mobileMenu.addEventListener("click", (e) => { if (e.target.closest("a")) { mobileMenu.classList.remove("open"); mobileMenuBtn.setAttribute("aria-expanded", "false"); } });
+
+      document.getElementById("copyEmailBtn").addEventListener("click", () => {
+        const text = document.getElementById("emailDisplay").textContent.trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast("Copied email placeholder to clipboard.")).catch(() => fallbackCopy(text));
+        } else { fallbackCopy(text); }
+      });
+
+      function fallbackCopy(val) {
+        const ta = document.createElement("textarea");
+        ta.value = val; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); showToast("Copied to clipboard."); } catch (_) {}
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById("contactForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("senderName").value.trim();
+        const email = document.getElementById("senderEmail").value.trim();
+        const msg = document.getElementById("senderMsg").value.trim();
+        if (!name || !email || !msg) { showToast("Please complete your name, email, and message."); return; }
+        e.target.reset();
+        showToast(`Thanks, ${name}! Inquiry captured (connect Formspree or mailto in production).`);
+      });
+
+      setHeroReel(0);
+      renderVideos16x9();
+      renderVideos9x16();
+      renderSocial("all");
+      renderCampaigns();
+      renderPhotography("all");
+    })();
+  </script>
+</body>
+</html>
