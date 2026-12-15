@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jacob Buswell — Creative Technologist &amp; Digital Media Leader</title>
+  <meta name="description" content="Digital media portfolio of Jacob Buswell — Video &amp; Motion Graphics, Social Media Ecosystems, Paid Media Campaigns, and Photography." />
+  <style>
+    :root {
+      --bg: #090a0d;
+      --surface: #12141a;
+      --surface-2: #191c24;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #e5b84b;
+      --accent-soft: rgba(229, 184, 75, 0.14);
+      --accent-2: #5eead4;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --max-w: 1240px;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 12% 0%, rgba(229, 184, 75, 0.08), transparent 38%),
+                  radial-gradient(circle at 88% 12%, rgba(94, 234, 212, 0.06), transparent 34%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(9, 10, 13, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.92rem;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(229, 184, 75, 0.7);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      color: var(--text);
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+    }
+    .nav-cta {
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #0b0c0f;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+    .nav-cta:hover { opacity: 0.92; }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 42px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 34px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(229, 184, 75, 0.35);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+    .hero p.lead {
+      color: var(--muted);
+      font-size: 1.04rem;
+      max-width: 58ch;
+      margin-bottom: 22px;
+    }
+    .kpi-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+    .kpi-pill span.dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      flex-shrink: 0;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #090a0d;
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-secondary {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+    .btn-secondary:hover { background: var(--surface-2); }
+
+    /* Hero Feature Reel */
+    .hero-reel {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+    .hero-reel-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #0d0f14;
+      overflow: hidden;
+    }
+    .hero-reel-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .hero-reel:hover .hero-reel-media img { transform: scale(1.03); }
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(to top, rgba(9,10,13,0.72), rgba(9,10,13,0.16));
+    }
+    .play-circle {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: rgba(229, 184, 75, 0.95);
+      color: #090a0d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease;
+    }
+    .hero-reel:hover .play-circle, .media-card:hover .play-circle { transform: scale(1.08); }
+    .hero-reel-meta {
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hero-reel-meta h3 { font-size: 1rem; margin-bottom: 3px; }
+    .hero-reel-meta p { font-size: 0.84rem; color: var(--muted); }
+
+    /* Sections */
+    section.portfolio-section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section.portfolio-section.hidden-section { display: none; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .section-kicker {
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3vw, 2.35rem);
+      letter-spacing: -0.02em;
+    }
+    .section-desc {
+      color: var(--muted);
+      max-width: 62ch;
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+    .subsection-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 34px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .subsection-title .badge {
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .grid-shorts {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .grid-ig-reels {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      align-items: start;
+    }
+
+    /* Cards */
+    .media-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .media-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+    .thumb-16x9 {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #0d0f14;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .thumb-9x16 {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      background: #0d0f14;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .thumb-16x9 img, .thumb-9x16 img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .card-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      font-size: 0.72rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #d1d5db;
+    }
+    .tag.accent {
+      background: var(--accent-soft);
+      border-color: rgba(229, 184, 75, 0.3);
+      color: var(--accent);
+    }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      transition: background 0.15s ease;
+    }
+    .btn-sm:hover { background: #232834; }
+    .btn-sm.gold {
+      background: var(--accent);
+      color: #090a0d;
+      border-color: var(--accent);
+    }
+    .btn-sm.gold:hover { filter: brightness(1.06); }
+
+    /* Instagram Vertical Reel Card */
+    .ig-reel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .ig-reel-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ig-reel-header h4 {
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .ig-embed-shell {
+      padding: 12px;
+      background: #0d0f14;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 540px;
+      overflow: hidden;
+    }
+    .ig-embed-shell .instagram-media {
+      margin: 0 auto !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      border-radius: 10px !important;
+    }
+
+    /* Social Ecosystems */
+    .ecosystem-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .link-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Campaigns */
+    .campaign-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .campaign-drawer {
+      display: none;
+      padding: 18px;
+      border-top: 1px solid var(--border);
+      background: #0e1016;
+    }
+    .campaign-drawer.open { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .drawer-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+    .drawer-box h5 {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .drawer-box p { font-size: 0.86rem; color: #d1d5db; }
+
+    /* Photography Masonry */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .filter-chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .filter-chip.active, .filter-chip:hover {
+      background: var(--accent);
+      color: #090a0d;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .masonry-grid {
+      columns: 3 260px;
+      column-gap: 18px;
+    }
+    .photo-slot {
+      break-inside: avoid;
+      margin-bottom: 18px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .photo-slot-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background: linear-gradient(145deg, #13161f, #0c0e13);
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+    .photo-slot.tall .photo-slot-visual { aspect-ratio: 3 / 4; }
+    .photo-slot.wide .photo-slot-visual { aspect-ratio: 4 / 3; }
+    .photo-slot.square .photo-slot-visual { aspect-ratio: 1 / 1; }
+    .photo-slot-cap {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+    }
+
+    /* Capabilities & Contact */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .stack-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .stack-card h3 {
+      font-size: 0.92rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .stack-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.86rem;
+      color: #d1d5db;
+    }
+    .contact-box {
+      background: linear-gradient(135deg, rgba(229, 184, 75, 0.11), rgba(18, 20, 26, 0.96));
+      border: 1px solid rgba(229, 184, 75, 0.3);
+      border-radius: 18px;
+      padding: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    /* Lightbox Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 6, 9, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 120;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      width: 100%;
+      max-width: 920px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .modal-panel.vertical { max-width: 430px; }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      font-size: 1.1rem;
+    }
+    .modal-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+    .modal-panel.vertical .modal-frame-wrap { aspect-ratio: 9 / 16; }
+    .modal-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    footer {
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .grid-3, .grid-ig-reels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .grid-3, .grid-2, .grid-ig-reels, .stack-grid, .campaign-drawer.open {
+        grid-template-columns: 1fr;
+      }
+      .hero { padding: 36px 0 32px; }
+      section.portfolio-section { padding: 44px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>Jacob Buswell</span>
+      </a>
+      <nav class="nav-links" aria-label="Portfolio sections">
+        <button class="nav-btn active" data-filter="all">All Work</button>
+        <button class="nav-btn" data-filter="video">Video &amp; Motion</button>
+        <button class="nav-btn" data-filter="social">Social Media</button>
+        <button class="nav-btn" data-filter="campaigns">Campaigns</button>
+        <button class="nav-btn" data-filter="photography">Photography</button>
+      </nav>
+      <a href="#contact" class="nav-cta">Let’s Connect</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Portland, OR • Hybrid Marketing &amp; Multimedia Leader</div>
+          <h1>Brand Films, Social Ecosystems &amp; Full-Funnel Growth.</h1>
+          <p class="lead">
+            I bridge high-craft cinema, vertical short-form storytelling, and performance marketing—turning raw production into measurable audience growth and revenue across automotive, finance, music, and nonprofit brands.
+          </p>
+          <div class="kpi-pill">
+            <span class="dot"></span>
+            <span>10+ Yrs Multimedia Production • 7+ Yrs Meta &amp; Google Paid Media</span>
+          </div>
+          <div class="hero-actions">
+            <button class="btn-primary" id="heroPlayBtn">▶ Watch Featured Reel</button>
+            <a class="btn-secondary" href="#campaigns">Explore Case Studies</a>
+            <a class="btn-secondary" href="https://jacobbuswell.myportfolio.com/" target="_blank" rel="noopener noreferrer">Legacy Archive ↗</a>
+          </div>
+        </div>
+
+        <div class="hero-reel" id="heroReelCard" role="button" tabindex="0" aria-label="Play featured reel">
+          <div class="hero-reel-media">
+            <img id="heroThumb" src="https://i.ytimg.com/vi/gCnR_s9wcoE/hqdefault.jpg" alt="PAD Overland — Tax-Free Outpost Campers featured commercial" />
+            <div class="play-overlay">
+              <div class="play-circle">▶</div>
+            </div>
+          </div>
+          <div class="hero-reel-meta">
+            <div>
+              <h3>Tax-Free Outpost Campers + $1K Off Shipping</h3>
+              <p>PAD Overland • Commercial Spot (0:26) • Direct-Response Video</p>
+            </div>
+            <span class="tag accent">Featured New Work</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. VIDEO & MOTION GRAPHICS -->
+    <section class="portfolio-section" id="video" data-category="video">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">01 / Video &amp; Motion Graphics</div>
+            <h2>Commercial Films, Live Sessions &amp; Vertical Reels</h2>
+            <p class="section-desc">
+              Cleanly separated into widescreen 16:9 brand films, channel hubs, 9:16 YouTube Shorts, and native 9:16 Instagram Reels.
+            </p>
+          </div>
+        </div>
+
+        <div class="subsection-title">Widescreen Brand Films &amp; Live Production <span class="badge">16:9</span></div>
+        <div class="grid-3" id="filmsGrid"></div>
+
+        <div class="subsection-title">YouTube Channel Hubs <span class="badge">Multi-Channel</span></div>
+        <div class="grid-3" id="hubsGrid"></div>
+
+        <div class="subsection-title">YouTube Shorts — PAD Overland <span class="badge">9:16 Vertical</span></div>
+        <div class="grid-shorts" id="shortsGrid"></div>
+
+        <div class="subsection-title">PAD Overland Instagram Reels Series <span class="badge">9:16 Native Embeds</span></div>
+        <div class="grid-ig-reels" id="igReelsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 2. SOCIAL MEDIA -->
+    <section class="portfolio-section" id="social" data-category="social">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">02 / Social Media Ecosystems</div>
+            <h2>Managed B2B, Loan Officer &amp; Nonprofit Channels</h2>
+            <p class="section-desc">
+              End-to-end content strategy, vertical video series, publishing calendars, and platform-native community management across multi-brand portfolios.
+            </p>
+          </div>
+        </div>
+        <div class="grid-3" id="socialGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. CAMPAIGNS MANAGED -->
+    <section class="portfolio-section" id="campaigns" data-category="campaigns">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">03 / Campaigns Managed</div>
+            <h2>Full-Funnel Case Studies</h2>
+            <p class="section-desc">
+              Expand any campaign drawer to review the 4-part framework: Objective, Strategy &amp; Channels, Creative Execution, and Business Impact.
+            </p>
+          </div>
+        </div>
+        <div class="grid-2" id="campaignsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. PHOTOGRAPHY -->
+    <section class="portfolio-section" id="photography" data-category="photography">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">04 / Photography</div>
+            <h2>Editorial, Automotive &amp; Live Event Stills</h2>
+            <p class="section-desc">
+              Dedicated responsive masonry gallery staged for new photography uploads, with category filtering and full-resolution lightbox support.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="photoFilters">
+          <button class="filter-chip active" data-photo-filter="all">All</button>
+          <button class="filter-chip" data-photo-filter="automotive">Automotive &amp; Overland</button>
+          <button class="filter-chip" data-photo-filter="commercial">Commercial</button>
+          <button class="filter-chip" data-photo-filter="events">Live Events</button>
+          <button class="filter-chip" data-photo-filter="editorial">Editorial</button>
+        </div>
+
+        <div class="masonry-grid" id="photoGrid"></div>
+      </div>
+    </section>
+
+    <!-- CAPABILITIES & TECH STACK -->
+    <section class="portfolio-section" id="capabilities">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Capabilities &amp; Tech Stack</div>
+            <h2>Creative Production Meets Revenue Operations</h2>
+          </div>
+        </div>
+        <div class="stack-grid">
+          <div class="stack-card">
+            <h3>Video, Motion &amp; Photo</h3>
+            <ul>
+              <li>Adobe Premiere Pro &amp; After Effects</li>
+              <li>Adobe Photoshop &amp; Lightroom</li>
+              <li>CapCut &amp; Canva</li>
+              <li>Multi-Cam Live Audio &amp; Cinema</li>
+            </ul>
+          </div>
+          <div class="stack-card">
+            <h3>Paid Media &amp; Acquisition</h3>
+            <ul>
+              <li>Meta Ads Manager (~7 yrs)</li>
+              <li>Google Ads (~5 yrs)</li>
+              <li>Microsoft (Bing) Ads</li>
+              <li>Full-Funnel Landing Pages &amp; CRO</li>
+            </ul>
+          </div>
+          <div class="stack-card">
+            <h3>Social &amp; Distribution</h3>
+            <ul>
+              <li>Meta Business Suite &amp; YouTube Studio</li>
+              <li>Hootsuite, Later &amp; Loomly</li>
+              <li>Google Business Profile</li>
+              <li>Short-Form Series Architecture</li>
+            </ul>
+          </div>
+          <div class="stack-card">
+            <h3>CRM &amp; Automation</h3>
+            <ul>
+              <li>HubSpot &amp; Salesforce</li>
+              <li>Tekmetric (Automotive)</li>
+              <li>Zapier Workflow Automation</li>
+              <li>Attribution &amp; KPI Reporting</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="portfolio-section" id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <div class="section-kicker">Available for Leadership &amp; Senior Roles</div>
+            <h2 style="margin-bottom:8px;">Ready to scale your brand’s creative &amp; paid growth?</h2>
+            <p class="section-desc" style="margin-top:0;">
+              Portland, OR • Open to hybrid, local, and remote Marketing, Content, Brand &amp; Multimedia leadership roles.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn-primary" href="mailto:[PLACEHOLDER:your-email@domain.com]?subject=Portfolio%20Inquiry%20%E2%80%94%20Jacob%20Buswell">Email Jacob</a>
+            <a class="btn-secondary" href="https://jacobbuswell.myportfolio.com/" target="_blank" rel="noopener noreferrer">Legacy Portfolio ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>© <span id="year"></span> Jacob Buswell. All rights reserved.</span>
+    <span>Portland, OR • Digital Media &amp; Performance Marketing</span>
+  </footer>
+
+  <!-- VIDEO LIGHTBOX MODAL -->
+  <div class="modal-backdrop" id="videoModal" aria-hidden="true">
+    <div class="modal-panel" id="modalPanel">
+      <div class="modal-top">
+        <strong id="modalTitle">Video Preview</strong>
+        <button class="modal-close" id="modalClose" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-frame-wrap" id="modalFrameWrap"></div>
+    </div>
+  </div>
+
+  <script>
+    // Escape XML entities so '&' never breaks inline SVG data URIs
+    function escapeXml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+    }
+
+    function makePosterSvg(kicker, title, accent, vertical) {
+      const w = vertical ? 450 : 800;
+      const h = vertical ? 800 : 450;
+      const k = escapeXml(kicker);
+      const t = escapeXml(title);
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#171b24"/>
+              <stop offset="100%" stop-color="#0b0d12"/>
+            </linearGradient>
+          </defs>
+          <rect width="${w}" height="${h}" fill="url(#g)"/>
+          <circle cx="${w * 0.82}" cy="${h * 0.18}" r="${vertical ? 130 : 160}" fill="${accent}" fill-opacity="0.14"/>
+          <rect x="28" y="28" width="${w - 56}" height="${h - 56}" rx="18" fill="none" stroke="${accent}" stroke-opacity="0.28" stroke-width="1.5"/>
+          <text x="${w / 2}" y="${h * 0.45}" text-anchor="middle" fill="${accent}" font-family="-apple-system,Segoe UI,sans-serif" font-size="${vertical ? 15 : 17}" font-weight="700" letter-spacing="2.5">${k}</text>
+          <text x="${w / 2}" y="${h * 0.53}" text-anchor="middle" fill="#f3f4f6" font-family="-apple-system,Segoe UI,sans-serif" font-size="${vertical ? 24 : 28}" font-weight="700">${t}</text>
+        </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    const POSTERS = {
+      studio: makePosterSvg('CINEMA & SHORT-FORM PRODUCTION', 'West Coast Collabs', '#e5b84b', false),
+      jacob: makePosterSvg('DIRECTOR & EDITOR SHOWCASE', 'Jacob Lance (@jacoblance85)', '#5eead4', false),
+      pad: makePosterSvg('OVERLAND & AUTOMOTIVE MEDIA', 'PAD Overland', '#e5b84b', false),
+      reelVertical: makePosterSvg('PAD OVERLAND • 9:16 REEL', 'Instagram Reel Preview', '#e5b84b', true)
+    };
+
+    const FILMS = [
+      {
+        id: 'gCnR_s9wcoE',
+        title: 'Tax-Free Outpost Campers + $1K Off Shipping!',
+        client: 'PAD Overland',
+        meta: 'Commercial Promo • 0:26 • 589+ Views',
+        tags: ['Direct-Response Video', 'Premiere Pro', 'Automotive'],
+        url: 'https://youtu.be/gCnR_s9wcoE?is=rtsjq-crUp8ddULw',
+        fallback: POSTERS.pad
+      },
+      {
+        id: 'I8Kpw9Y1Gjo',
+        title: 'Making a Heavy Winnebago Ekko Stop Like a Sports Car!',
+        client: 'PAD Overland',
+        meta: '6-Piston Brakes & Full Suspension Overhaul',
+        tags: ['Product Showcase', 'Storytelling', 'YouTube'],
+        url: 'https://www.youtube.com/watch?v=I8Kpw9Y1Gjo',
+        fallback: POSTERS.pad
+      },
+      {
+        id: 'SWPVRxUMq3s',
+        title: 'Lilla "Down South" (LIVE Version)',
+        client: 'West Coast Collabs',
+        meta: 'Live Performance Video • Multi-Cam & Audio',
+        tags: ['Live Session', 'Cinematography', 'Post-Production'],
+        url: 'https://youtu.be/SWPVRxUMq3s?si=JRAOvI4TdQX3Q4v4',
+        fallback: POSTERS.studio
+      },
+      {
+        id: 'iULykL-iYLg',
+        title: 'T&T featuring Five1 — "Know About Me" (Official Music Video)',
+        client: 'West Coast Collabs',
+        meta: 'Music Video • 4:02',
+        tags: ['Director / Editor', 'Color Grade', 'Motion'],
+        url: 'https://www.youtube.com/watch?v=iULykL-iYLg',
+        fallback: POSTERS.studio
+      },
+      {
+        id: 'BPhLsF-szVs',
+        title: 'Featured Film — Jacob Lance (@jacoblance85)',
+        client: 'Jacob Lance',
+        meta: 'Featured YouTube Production',
+        tags: ['Featured Showcase', 'Video Production', 'Editing'],
+        url: 'https://www.youtube.com/watch?v=BPhLsF-szVs',
+        fallback: POSTERS.jacob
+      },
+      {
+        id: 'yZCRqgjqP0w',
+        title: 'Ashley & Kurt @ The Blockhouse',
+        client: 'Portland Editorial',
+        meta: 'Second Cinematographer & Re-Grade',
+        tags: ['Cinematography', 'Color Re-Grade', 'Legacy'],
+        url: 'https://www.youtube.com/watch?v=yZCRqgjqP0w',
+        fallback: POSTERS.studio
+      }
+    ];
+
+    const CHANNEL_HUBS = [
+      {
+        title: 'West Coast Collabs — YouTube Hub',
+        handle: '@westcoastcollabs',
+        desc: 'Music videos, live performance sessions, and collaborative visual productions.',
+        thumb: 'https://i.ytimg.com/vi/SWPVRxUMq3s/hqdefault.jpg',
+        fallback: POSTERS.studio,
+        playId: 'SWPVRxUMq3s',
+        playLabel: 'Play Lilla LIVE',
+        channelUrl: 'https://youtube.com/@westcoastcollabs'
+      },
+      {
+        title: 'Jacob Lance — YouTube Hub',
+        handle: '@jacoblance85',
+        desc: 'Personal filmmaking, editing reels, and featured creative productions.',
+        thumb: 'https://i.ytimg.com/vi/BPhLsF-szVs/hqdefault.jpg',
+        fallback: POSTERS.jacob,
+        playId: 'BPhLsF-szVs',
+        playLabel: 'Play Featured Video',
+        channelUrl: 'https://youtube.com/@jacoblance85'
+      },
+      {
+        title: 'PAD Overland — YouTube Hub',
+        handle: '@padoverland',
+        desc: 'B2B overland vehicle builds, Winnebago Ekko upgrades, and commercial promos.',
+        thumb: 'https://i.ytimg.com/vi/I8Kpw9Y1Gjo/hqdefault.jpg',
+        fallback: POSTERS.pad,
+        playId: 'I8Kpw9Y1Gjo',
+        playLabel: 'Play Flagship Build',
+        channelUrl: 'https://youtube.com/@padoverland?si=bydmyKihENNJjBS7'
+      }
+    ];
+
+    const SHORTS = [
+      {
+        id: '_HmpwlgDYKs',
+        title: 'Double the Power! Winnebago Ekko Battery & Inverter Upgrade',
+        meta: 'YouTube Short • 0:27 • 1,525+ Views',
+        url: 'https://youtube.com/shorts/_HmpwlgDYKs?is=sdxl8bxbXEhVzW7y'
+      },
+      {
+        id: 'z6-Kn0BoWbA',
+        title: 'QUIT Stopping For Gas: Winnebago Ekko + Fuel Ford Transit Tank Upgrade',
+        meta: 'YouTube Short • 1:31 • 332+ Views',
+        url: 'https://youtube.com/shorts/z6-Kn0BoWbA?is=iZYOiN61YnRlIMez'
+      }
+    ];
+
+    // All 8 PAD Overland IG Reels embedded natively in 9:16 vertical cards
+    const IG_REELS = [
+      {
+        num: 1,
+        title: 'Tucson Ekko Rally IG Story',
+        permalink: 'https://www.instagram.com/reel/DekcumSjRZ_/?utm_source=ig_embed&utm_campaign=loading'
+      },
+      {
+        num: 2,
+        title: 'Winnebago Ekko Upgrades',
+        permalink: 'https://www.instagram.com/reel/DedeaCOAnVa/?utm_source=ig_embed&utm_campaign=loading'
+      },
+      {
+        num: 3,
+        title: 'DV8 Off-Road Bumper Install Timelapse',
+        permalink: 'https://www.instagram.com/reel/DeUrYDEjYMs/?utm_source=ig_embed&utm_campaign=loading'
+      },
+      {
+        num: 4,
+        title: '2025 Storyteller Hilt Tire Upgrades',
+        permalink: 'https://www.instagram.com/reel/DeBsjhVlGrG/?utm_source=ig_embed&utm_campaign=loading'
+      },
+      {
+        num: 5,
+        title: 'Winnebago Pop-Up Bracket Recall & Replacement',
+        permalink: 'https://www.instagram.com/reel/Dd60kVoikpj/?utm_source=ig_embed&utm_campaign=loading'
+      },
+      {
+        num: 6,
+        title: 'Official Topo Topper NW Dealer',
+        permalink: 'https://www.instagram.com/reel/Ddp3ooXEZ7z/?utm_source=ig_embed&utm_campaign=loading'
+      },
+      {
+        num: 7,
+        title: 'Outpost Camper Fall Promo',
+        permalink: 'https://www.instagram.com/reel/DdZ_aTniPn2/?utm_source=ig_embed&utm_campaign=loading'
+      },
+      {
+        num: 8,
+        title: 'Outpost 6.5 Floor & Counter Mats',
+        permalink: 'https://www.instagram.com/reel/DdHw1HbipMx/?utm_source=ig_embed&utm_campaign=loading'
+      }
+    ];
+
+    const SOCIAL_ECOSYSTEMS = [
+      {
+        name: 'Pro Automotive & Diesel / PAD Overland',
+        role: 'B2B Automotive & Overland Brand Ecosystem',
+        summary: 'Managed organic video pipelines, vehicle build series, Reels/Shorts syndication, and local service awareness across five active channels.',
+        links: [
+          { label: 'PAD Overland YT ↗', url: 'https://youtube.com/@padoverland?si=bydmyKihENNJjBS7' },
+          { label: 'PAD Overland IG ↗', url: 'https://www.instagram.com/padoverland?srtk=MTZtNG9rYzR4d282eA==' },
+          { label: 'PAD Overland FB ↗', url: 'https://www.facebook.com/share/14bkhVwGPbm/?mibextid=wwXIfr' },
+          { label: 'Pro Auto & Diesel IG ↗', url: 'https://www.instagram.com/proautomotivediesel?exln=cTM5NjJnZXB6MDd0' },
+          { label: 'Pro Auto & Diesel FB ↗', url: 'https://www.facebook.com/share/1J4vkaYJan/?mibextid=wwXIfr' }
+        ]
+      },
+      {
+        name: 'Movement Mortgage — Loan Officer Network',
+        role: 'Multi-Agent Local Brand Management',
+        summary: 'Produced compliant mortgage education, market updates, and community-driven social feeds for five individual Loan Officer Facebook ecosystems.',
+        links: [
+          { label: 'Bill Peterson ↗', url: 'https://www.facebook.com/share/1C97g6tpNZ/?mibextid=wwXIfr' },
+          { label: 'Kevin Sliker ↗', url: 'https://www.facebook.com/share/1EABS4udK2/?mibextid=wwXIfr' },
+          { label: 'Larry Urbanski ↗', url: 'https://www.facebook.com/share/1PVw61HhR9/?mibextid=wwXIfr' },
+          { label: 'Paul Geske ↗', url: 'https://www.facebook.com/share/1HJf56Q4A7/?mibextid=wwXIfr' },
+          { label: 'Don MacKay ↗', url: 'https://www.facebook.com/share/1E1jNour45/?mibextid=wwXIfr' }
+        ]
+      },
+      {
+        name: 'Trillium Family Services',
+        role: 'Nonprofit Mission & Community Storytelling',
+        summary: 'Guided empathetic brand storytelling, awareness campaigns, and community engagement across Facebook and Instagram.',
+        links: [
+          { label: 'Facebook ↗', url: 'https://www.facebook.com/share/1Er6MvKxhv/?mibextid=wwXIfr' },
+          { label: 'Instagram ↗', url: 'https://www.instagram.com/trilliumfamilyservices?mdxt=amF1c3V6ZHJtZjJz' }
+        ]
+      }
+    ];
+
+    const CAMPAIGNS = [
+      {
+        title: 'Movement Mortgage — Full-Funnel Loan Programs',
+        subtitle: 'First-Time Homebuyers • HELOCs • DSCR Loans • Down-Payment Assistance',
+        tags: ['Meta Ads', 'Google Ads', 'Lead Generation', 'Landing Pages'],
+        liveUrl: 'https://sites.google.com/u/0/d/1Q3QdoMWYT0EINntllfGLAmXVrrlpPqGJ/p/19ZityBpk1YFLmYS6XD3jZaMwchtJu5D8/edit?hl=en&pli=1&authuser=0',
+        liveLabel: 'Open Campaign Hub (Private Google Site) ↗',
+        objective: 'Generate qualified borrower inquiries across four distinct mortgage verticals while maintaining strict financial compliance and local Loan Officer attribution.',
+        strategy: 'Segmented Meta and Google Search campaigns paired with dedicated landing pages, CRM lead routing (HubSpot/Salesforce), and localized retargeting sequences.',
+        execution: 'Built modular ad creative sets tailored to each loan product, paired with conversion-focused copy and automated follow-up triggers.',
+        impact: '[PLACEHOLDER: Add verified ROAS, Cost Per Lead (CPA), Lead Volume, or Conversion Rate from Movement Mortgage campaigns]'
+      },
+      {
+        title: 'Pro Automotive & Diesel / PAD Overland Growth Engine',
+        subtitle: 'High-Ticket Overland Builds & Commercial Fleet Services',
+        tags: ['YouTube', 'IG Reels', 'Paid + Organic', 'Tekmetric'],
+        liveUrl: 'https://youtube.com/@padoverland?si=bydmyKihENNJjBS7',
+        liveLabel: 'View Live Channel ↗',
+        objective: 'Drive qualified build consultations for Winnebago Ekko upgrades, Outpost Campers, and specialty diesel/overland installations.',
+        strategy: 'Paired long-form YouTube build breakdowns with high-velocity 9:16 Reels and Shorts, retargeting engaged viewers with seasonal offers.',
+        execution: 'Produced in-shop cinematography, rapid-hook vertical edits, and promotional spots (e.g., Tax-Free Outpost Campers + $1K Off Shipping).',
+        impact: '[PLACEHOLDER: Add verified inbound build leads, booked shop revenue, or average ticket lift for PAD Overland]'
+      },
+      {
+        title: 'Trillium Family Services — Mission & Donor Awareness',
+        subtitle: 'Nonprofit Behavioral Health Outreach',
+        tags: ['Social Strategy', 'Community Engagement', 'Brand Voice'],
+        liveUrl: 'https://www.instagram.com/trilliumfamilyservices?mdxt=amF1c3V6ZHJtZjJz',
+        liveLabel: 'View Live Instagram ↗',
+        objective: 'Increase regional visibility, family resource awareness, and community support across Oregon.',
+        strategy: 'Aligned editorial calendars across Facebook and Instagram around youth mental health education, impact stories, and seasonal giving moments.',
+        execution: 'Crafted accessible visual assets, mission-led captions, and consistent cross-platform publishing rhythms.',
+        impact: '[PLACEHOLDER: Add reach growth, engagement rate lift, or event/donor campaign results]'
+      }
+    ];
+
+    const PHOTO_SLOTS = [
+      { cat: 'automotive', shape: 'tall', title: '[PLACEHOLDER: Overland Rig Feature]' },
+      { cat: 'events', shape: 'wide', title: '[PLACEHOLDER: Live Concert / Stage Still]' },
+      { cat: 'commercial', shape: 'square', title: '[PLACEHOLDER: Commercial Product Shoot]' },
+      { cat: 'editorial', shape: 'tall', title: '[PLACEHOLDER: Editorial Portrait]' },
+      { cat: 'automotive', shape: 'wide', title: '[PLACEHOLDER: Shop Build Detail]' },
+      { cat: 'commercial', shape: 'wide', title: '[PLACEHOLDER: Brand Lifestyle Frame]' }
+    ];
+
+    // Render 16:9 Films
+    const filmsGrid = document.getElementById('filmsGrid');
+    FILMS.forEach(film => {
+      const card = document.createElement('article');
+      card.className = 'media-card';
+      card.innerHTML = `
+        <div class="thumb-16x9" data-yt="${film.id}" data-title="${escapeXml(film.title)}" data-vertical="false">
+          <img loading="lazy" src="https://i.ytimg.com/vi/${film.id}/hqdefault.jpg" alt="${escapeXml(film.title)}" onerror="this.onerror=null;this.src='${film.fallback}';" />
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">${film.client} • ${film.meta}</div>
+          <h3 class="card-title">${film.title}</h3>
+          <div class="tag-row">${film.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+          <div class="card-footer">
+            <button class="btn-sm gold" data-yt="${film.id}" data-title="${escapeXml(film.title)}" data-vertical="false">▶ Watch Here</button>
+            <a class="btn-sm" href="${film.url}" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+          </div>
+        </div>
+      `;
+      filmsGrid.appendChild(card);
+    });
+
+    // Render Channel Hubs
+    const hubsGrid = document.getElementById('hubsGrid');
+    CHANNEL_HUBS.forEach(hub => {
+      const card = document.createElement('article');
+      card.className = 'media-card';
+      card.innerHTML = `
+        <div class="thumb-16x9" data-yt="${hub.playId}" data-title="${escapeXml(hub.title)}" data-vertical="false">
+          <img loading="lazy" src="${hub.thumb}" alt="${escapeXml(hub.title)}" onerror="this.onerror=null;this.src='${hub.fallback}';" />
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">${hub.handle}</div>
+          <h3 class="card-title">${hub.title}</h3>
+          <p class="card-meta">${hub.desc}</p>
+          <div class="card-footer">
+            <button class="btn-sm gold" data-yt="${hub.playId}" data-title="${escapeXml(hub.title)}" data-vertical="false">▶ ${hub.playLabel}</button>
+            <a class="btn-sm" href="${hub.channelUrl}" target="_blank" rel="noopener noreferrer">Open Channel ↗</a>
+          </div>
+        </div>
+      `;
+      hubsGrid.appendChild(card);
+    });
+
+    // Render 9:16 YouTube Shorts
+    const shortsGrid = document.getElementById('shortsGrid');
+    SHORTS.forEach(short => {
+      const card = document.createElement('article');
+      card.className = 'media-card';
+      card.innerHTML = `
+        <div class="thumb-9x16" data-yt="${short.id}" data-title="${escapeXml(short.title)}" data-vertical="true">
+          <img loading="lazy" src="https://i.ytimg.com/vi/${short.id}/hqdefault.jpg" alt="${escapeXml(short.title)}" onerror="this.onerror=null;this.src='${POSTERS.reelVertical}';" />
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">${short.meta}</div>
+          <h3 class="card-title">${short.title}</h3>
+          <div class="card-footer">
+            <button class="btn-sm gold" data-yt="${short.id}" data-title="${escapeXml(short.title)}" data-vertical="true">▶ Play Short</button>
+            <a class="btn-sm" href="${short.url}" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+          </div>
+        </div>
+      `;
+      shortsGrid.appendChild(card);
+    });
+
+    // Render all 8 Instagram Reels in native 9:16 vertical cards
+    const igReelsGrid = document.getElementById('igReelsGrid');
+    IG_REELS.forEach(reel => {
+      const card = document.createElement('article');
+      card.className = 'ig-reel-card';
+      card.innerHTML = `
+        <div class="ig-reel-header">
+          <h4>${reel.title}</h4>
+          <span class="tag accent">Reel ${reel.num}</span>
+        </div>
+        <div class="ig-embed-shell">
+          <blockquote
+            class="instagram-media"
+            data-instgrm-captioned
+            data-instgrm-permalink="${reel.permalink}"
+            data-instgrm-version="14"
+            style="background:#FFF; border:0; border-radius:10px; margin:0 auto; max-width:540px; width:100%;">
+            <div style="padding:20px; text-align:center;">
+              <a href="${reel.permalink}" target="_blank" rel="noopener noreferrer" style="color:#111; font-weight:600; text-decoration:none;">
+                View "${escapeXml(reel.title)}" on Instagram ↗
+              </a>
+            </div>
+          </blockquote>
+        </div>
+        <div class="card-body" style="padding:12px 16px;">
+          <div class="card-footer" style="padding-top:0;">
+            <a class="btn-sm" href="${reel.permalink}" target="_blank" rel="noopener noreferrer">View Live on Instagram ↗</a>
+          </div>
+        </div>
+      `;
+      igReelsGrid.appendChild(card);
+    });
+
+    // Render Social Ecosystems
+    const socialGrid = document.getElementById('socialGrid');
+    SOCIAL_ECOSYSTEMS.forEach(eco => {
+      const card = document.createElement('article');
+      card.className = 'ecosystem-card';
+      card.innerHTML = `
+        <div>
+          <div class="card-meta">${eco.role}</div>
+          <h3 class="card-title" style="margin-top:4px;">${eco.name}</h3>
+        </div>
+        <p class="card-meta">${eco.summary}</p>
+        <div class="link-pills">
+          ${eco.links.map(l => `<a class="btn-sm" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label}</a>`).join('')}
+        </div>
+      `;
+      socialGrid.appendChild(card);
+    });
+
+    // Render Campaigns
+    const campaignsGrid = document.getElementById('campaignsGrid');
+    CAMPAIGNS.forEach((c, idx) => {
+      const card = document.createElement('article');
+      card.className = 'campaign-card';
+      card.innerHTML = `
+        <div class="card-body">
+          <div class="card-meta">${c.subtitle}</div>
+          <h3 class="card-title">${c.title}</h3>
+          <div class="tag-row">${c.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+          <div class="card-footer">
+            <button class="btn-sm gold drawer-toggle" data-drawer="drawer-${idx}">Open 4-Part Case Study ▾</button>
+            <a class="btn-sm" href="${c.liveUrl}" target="_blank" rel="noopener noreferrer">${c.liveLabel}</a>
+          </div>
+        </div>
+        <div class="campaign-drawer" id="drawer-${idx}">
+          <div class="drawer-box"><h5>1. Objective</h5><p>${c.objective}</p></div>
+          <div class="drawer-box"><h5>2. Strategy &amp; Channels</h5><p>${c.strategy}</p></div>
+          <div class="drawer-box"><h5>3. Creative Execution</h5><p>${c.execution}</p></div>
+          <div class="drawer-box"><h5>4. Business Impact</h5><p>${c.impact}</p></div>
+        </div>
+      `;
+      campaignsGrid.appendChild(card);
+    });
+
+    // Render Photography Placeholders
+    const photoGrid = document.getElementById('photoGrid');
+    function renderPhotos(filter) {
+      photoGrid.innerHTML = '';
+      PHOTO_SLOTS.filter(p => filter === 'all' || p.cat === filter).forEach(p => {
+        const el = document.createElement('div');
+        el.className = `photo-slot ${p.shape}`;
+        el.innerHTML = `
+          <div class="photo-slot-visual">
+            <div>
+              <strong style="display:block;color:#e5b84b;margin-bottom:6px;text-transform:uppercase;font-size:0.74rem;letter-spacing:0.08em;">${p.cat}</strong>
+              <span>${p.title}</span>
+            </div>
+          </div>
+          <div class="photo-slot-cap">
+            <span>New Photo Slot</span>
+            <span>Ready for Upload</span>
+          </div>
+        `;
+        photoGrid.appendChild(el);
+      });
+    }
+    renderPhotos('all');
+
+    // Category Navigation Filter
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const sections = document.querySelectorAll('section[data-category]');
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        navButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.filter;
+        sections.forEach(sec => {
+          sec.classList.toggle('hidden-section', target !== 'all' && sec.dataset.category !== target);
+        });
+        if (target !== 'all') {
+          const el = document.getElementById(target);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        processInstagramEmbeds();
+      });
+    });
+
+    // Photo Filter Chips
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        renderPhotos(chip.dataset.photoFilter);
+      });
+    });
+
+    // Campaign Drawers
+    document.addEventListener('click', e => {
+      const toggle = e.target.closest('.drawer-toggle');
+      if (toggle) {
+        const drawer = document.getElementById(toggle.dataset.drawer);
+        const open = drawer.classList.toggle('open');
+        toggle.textContent = open ? 'Close Case Study ▴' : 'Open 4-Part Case Study ▾';
+      }
+    });
+
+    // YouTube Lightbox Modal
+    const videoModal = document.getElementById('videoModal');
+    const modalPanel = document.getElementById('modalPanel');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalFrameWrap = document.getElementById('modalFrameWrap');
+
+    function openVideoModal(ytId, title, isVertical) {
+      modalTitle.textContent = title || 'Video Preview';
+      modalPanel.classList.toggle('vertical', Boolean(isVertical));
+      modalFrameWrap.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0" title="${escapeXml(title || 'Video')}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      videoModal.classList.add('open');
+      videoModal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeVideoModal() {
+      videoModal.classList.remove('open');
+      videoModal.setAttribute('aria-hidden', 'true');
+      modalFrameWrap.innerHTML = '';
+    }
+
+    document.addEventListener('click', e => {
+      const trigger = e.target.closest('[data-yt]');
+      if (trigger) {
+        openVideoModal(trigger.dataset.yt, trigger.dataset.title, trigger.dataset.vertical === 'true');
+      }
+    });
+
+    document.getElementById('heroPlayBtn').addEventListener('click', () => {
+      openVideoModal('gCnR_s9wcoE', 'Tax-Free Outpost Campers + $1K Off Shipping!', false);
+    });
+    document.getElementById('heroReelCard').addEventListener('click', () => {
+      openVideoModal('gCnR_s9wcoE', 'Tax-Free Outpost Campers + $1K Off Shipping!', false);
+    });
+    document.getElementById('modalClose').addEventListener('click', closeVideoModal);
+    videoModal.addEventListener('click', e => { if (e.target === videoModal) closeVideoModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeVideoModal(); });
+
+    // Process Instagram Embeds reliably on load & filter changes
+    function processInstagramEmbeds() {
+      if (window.instgrm && window.instgrm.Embeds) {
+        window.instgrm.Embeds.process();
+      }
+    }
+    window.addEventListener('load', processInstagramEmbeds);
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script async src="https://www.instagram.com/embed.js" onload="processInstagramEmbeds()"></script>
+</body>
+</html>
