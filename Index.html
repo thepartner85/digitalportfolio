@@ -892,7 +892,7 @@
 
   <footer class="container">
     <span>© <span id="year"></span> Jacob Buswell. All rights reserved.</span>
-    <span>Portland, OR • Digital Media &amp; Performance Marketing</span>
+    <span>Portland, OR • Digital Media &amp; Performance Marketing • v2.4</span>
   </footer>
 
   <!-- VIDEO LIGHTBOX MODAL -->
@@ -907,7 +907,6 @@
   </div>
 
   <script>
-    // Escape XML entities so '&' never breaks inline SVG data URIs
     function escapeXml(str) {
       return String(str)
         .replace(/&/g, '&amp;')
@@ -936,7 +935,7 @@
           <text x="${w / 2}" y="${h * 0.45}" text-anchor="middle" fill="${accent}" font-family="-apple-system,Segoe UI,sans-serif" font-size="${vertical ? 15 : 17}" font-weight="700" letter-spacing="2.5">${k}</text>
           <text x="${w / 2}" y="${h * 0.53}" text-anchor="middle" fill="#f3f4f6" font-family="-apple-system,Segoe UI,sans-serif" font-size="${vertical ? 24 : 28}" font-weight="700">${t}</text>
         </svg>`;
-      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg).replace(/'/g, '%27');
     }
 
     const POSTERS = {
@@ -1051,7 +1050,6 @@
       }
     ];
 
-    // All 8 PAD Overland IG Reels embedded natively in 9:16 vertical cards
     const IG_REELS = [
       {
         num: 1,
@@ -1176,7 +1174,6 @@
       { cat: 'commercial', shape: 'wide', title: '[PLACEHOLDER: Brand Lifestyle Frame]' }
     ];
 
-    // Render 16:9 Films
     const filmsGrid = document.getElementById('filmsGrid');
     FILMS.forEach(film => {
       const card = document.createElement('article');
@@ -1199,7 +1196,6 @@
       filmsGrid.appendChild(card);
     });
 
-    // Render Channel Hubs
     const hubsGrid = document.getElementById('hubsGrid');
     CHANNEL_HUBS.forEach(hub => {
       const card = document.createElement('article');
@@ -1222,7 +1218,6 @@
       hubsGrid.appendChild(card);
     });
 
-    // Render 9:16 YouTube Shorts
     const shortsGrid = document.getElementById('shortsGrid');
     SHORTS.forEach(short => {
       const card = document.createElement('article');
@@ -1244,7 +1239,6 @@
       shortsGrid.appendChild(card);
     });
 
-    // Render all 8 Instagram Reels in native 9:16 vertical cards
     const igReelsGrid = document.getElementById('igReelsGrid');
     IG_REELS.forEach(reel => {
       const card = document.createElement('article');
@@ -1277,7 +1271,6 @@
       igReelsGrid.appendChild(card);
     });
 
-    // Render Social Ecosystems
     const socialGrid = document.getElementById('socialGrid');
     SOCIAL_ECOSYSTEMS.forEach(eco => {
       const card = document.createElement('article');
@@ -1295,7 +1288,6 @@
       socialGrid.appendChild(card);
     });
 
-    // Render Campaigns
     const campaignsGrid = document.getElementById('campaignsGrid');
     CAMPAIGNS.forEach((c, idx) => {
       const card = document.createElement('article');
@@ -1320,7 +1312,6 @@
       campaignsGrid.appendChild(card);
     });
 
-    // Render Photography Placeholders
     const photoGrid = document.getElementById('photoGrid');
     function renderPhotos(filter) {
       photoGrid.innerHTML = '';
@@ -1344,7 +1335,6 @@
     }
     renderPhotos('all');
 
-    // Category Navigation Filter
     const navButtons = document.querySelectorAll('.nav-btn');
     const sections = document.querySelectorAll('section[data-category]');
     navButtons.forEach(btn => {
@@ -1363,7 +1353,6 @@
       });
     });
 
-    // Photo Filter Chips
     document.querySelectorAll('.filter-chip').forEach(chip => {
       chip.addEventListener('click', () => {
         document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
@@ -1372,7 +1361,6 @@
       });
     });
 
-    // Campaign Drawers
     document.addEventListener('click', e => {
       const toggle = e.target.closest('.drawer-toggle');
       if (toggle) {
@@ -1382,7 +1370,6 @@
       }
     });
 
-    // YouTube Lightbox Modal
     const videoModal = document.getElementById('videoModal');
     const modalPanel = document.getElementById('modalPanel');
     const modalTitle = document.getElementById('modalTitle');
@@ -1419,7 +1406,6 @@
     videoModal.addEventListener('click', e => { if (e.target === videoModal) closeVideoModal(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeVideoModal(); });
 
-    // Process Instagram Embeds reliably on load & filter changes
     function processInstagramEmbeds() {
       if (window.instgrm && window.instgrm.Embeds) {
         window.instgrm.Embeds.process();
